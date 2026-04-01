@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ibssiC4RLq4=",
+  "dgSpecHash": "6uvZfsBXqjM=",
   "success": true,
-  "projectFilePath": "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Laboratories.Management.System\\Laboratories.Management.System.csproj",
+  "projectFilePath": "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Laboratories.Management.System\\Presentation.APi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\abdaz\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\abdaz\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

@@ -9,7 +9,9 @@
       "Presentation.APi/1.0.0": {
         "dependencies": {
           "Microsoft.EntityFrameworkCore.Design": "8.0.25",
+          "Microsoft.EntityFrameworkCore.SqlServer": "8.0.25",
           "Persistence": "1.0.0",
+          "Services": "1.0.0",
           "Swashbuckle.AspNetCore": "6.6.2"
         },
         "runtime": {
@@ -850,6 +852,18 @@
           }
         }
       },
+      "Services/1.0.0": {
+        "dependencies": {
+          "Domain": "1.0.0",
+          "Services.Abstractions": "1.0.0"
+        },
+        "runtime": {
+          "Services.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "Services.Abstractions/1.0.0": {
         "dependencies": {
           "Domain": "1.0.0",
@@ -1262,6 +1276,11 @@
       "sha512": ""
     },
     "Persistence/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Services/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

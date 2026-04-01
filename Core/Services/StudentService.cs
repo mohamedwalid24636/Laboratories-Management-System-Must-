@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using Domain.Models;
+﻿using Domain.Models;
 using Domain.RepositoriesAbstractions;
 using Services.Abstractions;
 using Shared;
@@ -11,8 +10,15 @@ using System.Threading.Tasks;
 
 namespace Services
 {
-    public class StudentService(IUnitOfWork _unitOfWork, IMapper _mapper) : GenericService<User, int, UserDto>( _unitOfWork, _mapper) , IStudentService 
+    public class StudentService : GenericService<User, int, UserDto>, IStudentService
     {
-
+        public StudentService(IUnitOfWork unitOfWork)
+            : base(
+                  unitOfWork,
+                  dto => new User { Name = dto.Name, Email = dto.Email, Role = dto.Role },
+                  entity => new UserDto { Name = entity.Name, Email = entity.Email, Role = entity.Role }
+              )
+        {
+        }
     }
 }

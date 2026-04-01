@@ -1,62 +1,74 @@
-﻿using AutoMapper;
-using Domain.Models;
+﻿using Domain.Models;
 using Domain.RepositoriesAbstractions;
 using Services.Abstractions;
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Services
 {
-    public class GenericService<TEntity, TKey, TDto>(IUnitOfWork _unitOfWork, IMapper _mapper) : IGenericService<TEntity,TKey, TDto> where TEntity : BaseEntity<TKey>
+    public class GenericService<TEntity, TKey, TDto>
+        : IGenericService<TEntity, TKey, TDto>
+        where TEntity : BaseEntity<TKey>
     {
-        public async Task<int> Add(TDto entity)
-        {
+        private readonly IUnitOfWork _unitOfWork;
 
-            var AddedObject = _mapper.Map<TDto, TEntity>(entity);
-            var Repo = _unitOfWork.GetRepository<TEntity, TKey>();
-            await Repo.AddAsync(AddedObject);
+        private readonly Func<TDto, TEntity> _mapToEntity;
+        private readonly Func<TEntity, TDto> _mapToDto;
+
+        public GenericService(
+            IUnitOfWork unitOfWork,
+            Func<TDto, TEntity> mapToEntity,
+            Func<TEntity, TDto> mapToDto)
+        {
+            _unitOfWork = unitOfWork;
+            _mapToEntity = mapToEntity;
+            _mapToDto = mapToDto;
+        }
+
+        public async Task<int> AddAsync(TDto dto, CancellationToken cancellationToken = default)
+        {
+            var entity = _mapToEntity(dto);
+            var repo = _unitOfWork.GetRepository<TEntity, TKey>();
+
+            await repo.AddAsync(entity);
             return await _unitOfWork.SaveChangesAsync();
-            
-
         }
 
-        public async Task<bool> Delete(TKey Key)
+        public async Task<bool> DeleteAsync(TKey key, CancellationToken cancellationToken = default)
         {
-            var Repo = _unitOfWork.GetRepository<TEntity, TKey>();
-            var Object = await Repo.GetByIdAsync (Key);
-            Repo.Delete(Object);
-            var Result = await _unitOfWork.SaveChangesAsync();
-            return Result > 0 ? true : false;                   //Make Sure Objeect is Deleted Successfully
+            var repo = _unitOfWork.GetRepository<TEntity, TKey>();
+            var entity = await repo.GetByIdAsync(key);
+
+            if (entity is null)
+                return false;
+
+            repo.Delete(entity);
+            var result = await _unitOfWork.SaveChangesAsync();
+
+            return result > 0;
         }
 
-        public async Task<IEnumerable<TDto>> GetAll()
-        { 
-            var Repo = _unitOfWork.GetRepository<TEntity, TKey>();
-            var AllObjects =  await Repo.GetAllAsync();
-            var ReturndInstants = _mapper.Map<IEnumerable<TEntity>, IEnumerable<TDto>>(AllObjects);
-            return ReturndInstants;
-        }
-
-        public async Task<TDto> GetByd(TKey Id)
+        public async Task<IEnumerable<TDto>> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            var Repo = _unitOfWork.GetRepository<TEntity, TKey>();
-            var Object = await Repo.GetByIdAsync(Id);
-            var ReturndInstant = _mapper.Map<TEntity, TDto>(Object);
-            return ReturndInstant;
+            var repo = _unitOfWork.GetRepository<TEntity, TKey>();
+            var entities = await repo.GetAllAsync();
+
+            return entities.Select(e => _mapToDto(e));
         }
 
-        public Task<int> Update(TDto entity)     // طالما Root Entity الطريقه ذيه تنفع 
+        public async Task<TDto?> GetByIdAsync(TKey id, CancellationToken cancellationToken = default)
         {
-            var UpdatedObjects = _mapper.Map<TDto, TEntity>(entity);
-            var Repo = _unitOfWork.GetRepository<TEntity, TKey>();
-            Repo.Update(UpdatedObjects);
-            return _unitOfWork.SaveChangesAsync();
+            var repo = _unitOfWork.GetRepository<TEntity, TKey>();
+            var entity = await repo.GetByIdAsync(id);
 
+            return entity is null ? default : _mapToDto(entity);
         }
 
+        public async Task<int> UpdateAsync(TDto dto, CancellationToken cancellationToken = default)
+        {
+            var entity = _mapToEntity(dto);
+            var repo = _unitOfWork.GetRepository<TEntity, TKey>();
+
+            repo.Update(entity);
+            return await _unitOfWork.SaveChangesAsync();
+        }
     }
 }

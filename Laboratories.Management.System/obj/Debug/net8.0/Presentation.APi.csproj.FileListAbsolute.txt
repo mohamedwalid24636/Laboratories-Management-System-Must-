@@ -147,10 +147,12 @@ C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management
 C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\obj\Debug\net8.0\swae.build.ex.cache
-C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\obj\Debug\net8.0\Presenta.F699A5A4.Up2Date
 C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\obj\Debug\net8.0\Presentation.APi.dll
 C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\obj\Debug\net8.0\refint\Presentation.APi.dll
 C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\obj\Debug\net8.0\Presentation.APi.pdb
 C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\obj\Debug\net8.0\Presentation.APi.genruntimeconfig.cache
 C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\obj\Debug\net8.0\ref\Presentation.APi.dll
+C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\bin\Debug\net8.0\Services.dll
+C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\bin\Debug\net8.0\Services.pdb
+C:\Users\abdaz\source\repos\LaboratoriesManagementSystem\Laboratories.Management.System\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

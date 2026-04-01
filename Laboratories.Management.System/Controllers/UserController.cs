@@ -18,7 +18,7 @@ namespace Presentation.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var users = await _StudentService.GetAll();
+            var users = await _StudentService.GetAllAsync();
             return Ok(users);
         }
 
@@ -26,7 +26,7 @@ namespace Presentation.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
-            var user = await _StudentService.GetByd(id);
+            var user = await _StudentService.GetByIdAsync(id);
 
             if (user is null)
                 return NotFound();
@@ -38,7 +38,7 @@ namespace Presentation.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(UserDto dto)
         {
-            var result = await _StudentService.Add(dto);
+            var result = await _StudentService.AddAsync(dto);
 
             if (result > 0)
                 return Ok("User Created Successfully");
@@ -50,7 +50,7 @@ namespace Presentation.Controllers
         [HttpPut]
         public async Task<IActionResult> Update(UserDto dto)
         {
-            var result = await _StudentService.Update(dto);
+            var result = await _StudentService.UpdateAsync(dto);
 
             if (result > 0)
                 return Ok("User Updated Successfully");
@@ -62,7 +62,7 @@ namespace Presentation.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var result = await _StudentService.Delete(id);
+            var result = await _StudentService.DeleteAsync(id);
 
             if (result)
                 return Ok("User Deleted Successfully");

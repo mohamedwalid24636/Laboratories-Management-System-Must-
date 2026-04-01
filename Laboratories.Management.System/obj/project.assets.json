@@ -1592,23 +1592,6 @@
           "bin/placeholder/Persistence.dll": {}
         }
       },
-      "Presentation/1.0.0": {
-        "type": "project",
-        "framework": ".NETCoreApp,Version=v8.0",
-        "dependencies": {
-          "Services": "1.0.0",
-          "Services.Abstractions": "1.0.0"
-        },
-        "compile": {
-          "bin/placeholder/Presentation.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/Presentation.dll": {}
-        },
-        "frameworkReferences": [
-          "Microsoft.AspNetCore.App"
-        ]
-      },
       "Services/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
@@ -4481,11 +4464,6 @@
       "path": "../Infrastructure/Persistence/Persistence.csproj",
       "msbuildProject": "../Infrastructure/Persistence/Persistence.csproj"
     },
-    "Presentation/1.0.0": {
-      "type": "project",
-      "path": "../Infrastructure/Presentation/Presentation.csproj",
-      "msbuildProject": "../Infrastructure/Presentation/Presentation.csproj"
-    },
     "Services/1.0.0": {
       "type": "project",
       "path": "../Core/Services/Services.csproj",
@@ -4505,8 +4483,9 @@
   "projectFileDependencyGroups": {
     "net8.0": [
       "Microsoft.EntityFrameworkCore.Design >= 8.0.25",
+      "Microsoft.EntityFrameworkCore.SqlServer >= 8.0.25",
       "Persistence >= 1.0.0",
-      "Presentation >= 1.0.0",
+      "Services >= 1.0.0",
       "Swashbuckle.AspNetCore >= 6.6.2"
     ]
   },
@@ -4517,9 +4496,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Laboratories.Management.System\\Laboratories.Management.System.csproj",
-      "projectName": "Laboratories.Management.System",
-      "projectPath": "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Laboratories.Management.System\\Laboratories.Management.System.csproj",
+      "projectUniqueName": "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Laboratories.Management.System\\Presentation.APi.csproj",
+      "projectName": "Presentation.APi",
+      "projectPath": "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Laboratories.Management.System\\Presentation.APi.csproj",
       "packagesPath": "C:\\Users\\abdaz\\.nuget\\packages\\",
       "outputPath": "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Laboratories.Management.System\\obj\\",
       "projectStyle": "PackageReference",
@@ -4543,11 +4522,11 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
+            "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Core\\Services\\Services.csproj": {
+              "projectPath": "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Core\\Services\\Services.csproj"
+            },
             "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Infrastructure\\Persistence\\Persistence.csproj": {
               "projectPath": "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Infrastructure\\Persistence\\Persistence.csproj"
-            },
-            "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Infrastructure\\Presentation\\Presentation.csproj": {
-              "projectPath": "C:\\Users\\abdaz\\source\\repos\\LaboratoriesManagementSystem\\Infrastructure\\Presentation\\Presentation.csproj"
             }
           }
         }
@@ -4571,6 +4550,10 @@
           "Microsoft.EntityFrameworkCore.Design": {
             "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
             "suppressParent": "All",
+            "target": "Package",
+            "version": "[8.0.25, )"
+          },
+          "Microsoft.EntityFrameworkCore.SqlServer": {
             "target": "Package",
             "version": "[8.0.25, )"
           },
