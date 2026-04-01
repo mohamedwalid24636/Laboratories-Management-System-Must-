@@ -1,12 +1,8 @@
-
 using Domain.RepositoriesAbstractions;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Persistence.Data.DbContexts;
 using Persistence.Repositories;
-using Services;
-using Services.Abstractions;
-using AutoMapper;
+
 namespace Laboratories.Management.System
 {
     public class Program
@@ -26,22 +22,13 @@ namespace Laboratories.Management.System
             builder.Services.AddDbContext<StoreDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
-
             });
-
 
             /*Allow Dependency Injection*/
 
-            builder.Services.AddAutoMapper(typeof(Services.AssemblyReference).Assembly);
-            builder.Services.AddScoped<IStudentService, StudentService>();
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-
-            #endregion 
-
-
-
-
+            #endregion Services Container
 
 
 
@@ -57,7 +44,6 @@ namespace Laboratories.Management.System
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 
