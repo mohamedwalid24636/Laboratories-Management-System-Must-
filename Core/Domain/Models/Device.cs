@@ -1,40 +1,34 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.Models
 {
     public class Device : BaseEntity<int>
     {
-        public string Name { get; set; }
-        public string Status { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Status { get; set; } = string.Empty;
 
 
 
         // Admin   <Manage>  Devices
         public int? AdminId { get; set; }    //FK
-        public User Admin {  get; set; }
+        public User? Admin { get; set; }
 
 
 
         // Lab <Has>  Devices 
         public int LabId { get; set; }   //FK
-        public Lab Lab { get; set; }
+        public Lab Lab { get; set; } = null!;
 
 
         // Device -   Device_Hardware   -  Hardware 
-
-        [InverseProperty(nameof(Hardware.Devices))]
-        public ICollection<Hardware>? Hardwares { get; set; }
+        [InverseProperty(nameof(Device_Hardware_Table.Device))]
+        public ICollection<Device_Hardware_Table> Device_Hardwares { get; set; } = new List<Device_Hardware_Table>();
 
 
 
         // Device - Device_Software 
         [InverseProperty(nameof(Device_Software_Table.Device))]
-        public ICollection<Device_Software_Table>? Device_Softwares { get; set; } 
+        public ICollection<Device_Software_Table> Device_Softwares { get; set; } = new List<Device_Software_Table>();
 
 
     }

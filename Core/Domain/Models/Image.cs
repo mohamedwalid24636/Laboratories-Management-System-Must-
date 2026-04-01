@@ -1,18 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Domain.Models
+﻿namespace Domain.Models
 {
     public class Image : BaseEntity<int>
     {
-        public string ImgUrl { get; set; }
+        public string ImgUrl { get; set; } = string.Empty;
 
 
         // Lab <Has>  Images 
         public int LabId { get; set; }   //FK 
-        public Lab Lab { get; set; }
+        public Lab Lab { get; set; } = null!;
     }
 }

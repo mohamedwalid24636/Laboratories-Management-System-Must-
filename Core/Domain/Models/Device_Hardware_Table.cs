@@ -10,5 +10,8 @@ namespace Domain.Models
     {
         public int DeviceId { get; set; }        //FK                 PK
         public int HardwareId { get; set; }      //FK                 pk
+
+        public Device Device { get; set; } = null!;
+        public Hardware Hardware { get; set; } = null!;
     }
 }

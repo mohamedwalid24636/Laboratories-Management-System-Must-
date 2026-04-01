@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace Domain.Models
 {
-    public class BaseEntity<TKey> 
+    public class BaseEntity<TKey>
     {
-        public TKey Id { get; set; }
+        public TKey Id { get; set; } = default!;
     }
 }
