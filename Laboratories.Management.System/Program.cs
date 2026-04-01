@@ -15,22 +15,27 @@ namespace Laboratories.Management.System
 
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+
+            builder.Services.AddSwaggerGen(c =>
+            {
+                c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+                {
+                    Title = "Laboratories Management API",
+                    Version = "v1",
+                    Description = "API for managing laboratories."
+                });
+            });
 
             /* Store DbContext Service */
-
             builder.Services.AddDbContext<StoreDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
 
             /*Allow Dependency Injection*/
-
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             #endregion Services Container
-
-
 
             var app = builder.Build();
 
@@ -38,15 +43,15 @@ namespace Laboratories.Management.System
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
-                app.UseSwaggerUI();
+                app.UseSwaggerUI(c =>
+                {
+                    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Laboratories Management API v1");
+                });
             }
 
             app.UseHttpsRedirection();
-
             app.UseAuthorization();
-
             app.MapControllers();
-
             app.Run();
         }
     }
