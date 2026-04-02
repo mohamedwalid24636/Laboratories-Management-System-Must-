@@ -27,8 +27,15 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CategoryDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] CategoryCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new CategoryDto
+            {
+                Id = 0,
+                NumberOfLabs = 0,
+                Name = createDto.Name,
+                Description = createDto.Description
+            };
             var result = await categoryService.AddAsync(dto, cancellationToken);
 
             if (result <= 0)
@@ -38,22 +45,25 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] CategoryDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] CategoryCreateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-
-            dto.Id = id;
-
             var existing = await categoryService.GetByIdAsync(id, cancellationToken);
             if (existing is null)
                 return NotFound();
+
+            var dto = new CategoryDto
+            {
+                Id = id,
+                NumberOfLabs = existing.NumberOfLabs,
+                Name = updateDto.Name,
+                Description = updateDto.Description
+            };
 
             var result = await categoryService.UpdateAsync(dto, cancellationToken);
             if (result <= 0)
                 return BadRequest("Failed to update category");
 
-            return Ok(dto);
+            return Ok(await categoryService.GetByIdAsync(id, cancellationToken));
         }
 
         [HttpDelete("{id:int}")]

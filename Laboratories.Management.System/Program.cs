@@ -1,5 +1,4 @@
 using Domain.RepositoriesAbstractions;
-using Laboratories.Management.System.OpenApi;
 using Laboratories.Management.System.Middlewares;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Data.DbContexts;
@@ -29,7 +28,6 @@ namespace Laboratories.Management.System
                     Version = "v1",
                     Description = "API for managing laboratories."
                 });
-                c.OperationFilter<RemoveIdFromPostRequestBodyFilter>();
             });
 
             /* Store DbContext Service */
