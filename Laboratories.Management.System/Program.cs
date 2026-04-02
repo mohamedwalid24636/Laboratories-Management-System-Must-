@@ -29,6 +29,7 @@ namespace Laboratories.Management.System
                     Version = "v1",
                     Description = "API for managing laboratories."
                 });
+                c.OperationFilter<RemoveIdFromPostRequestBodyFilter>();
             });
 
             /* Store DbContext Service */
