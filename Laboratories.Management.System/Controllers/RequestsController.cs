@@ -1,0 +1,60 @@
+using Microsoft.AspNetCore.Mvc;
+using Services.Abstractions;
+using Shared;
+
+namespace Presentation.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class RequestsController(IRequestService requestService) : ControllerBase
+    {
+        [HttpGet]
+        public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+        {
+            var requests = await requestService.GetAllAsync(cancellationToken);
+            return Ok(requests);
+        }
+
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetById(int id, CancellationToken cancellationToken)
+        {
+            var request = await requestService.GetByIdAsync(id, cancellationToken);
+            if (request is null)
+                return NotFound();
+            return Ok(request);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] RequestDto dto, CancellationToken cancellationToken)
+        {
+            var result = await requestService.AddAsync(dto, cancellationToken);
+            if (result <= 0)
+                return BadRequest("Failed to create request");
+            return StatusCode(StatusCodes.Status201Created);
+        }
+
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> Update(int id, [FromBody] RequestDto dto, CancellationToken cancellationToken)
+        {
+            if (dto.Id != 0 && dto.Id != id)
+                return BadRequest("Route id does not match payload id");
+            dto.Id = id;
+            var existing = await requestService.GetByIdAsync(id, cancellationToken);
+            if (existing is null)
+                return NotFound();
+            var result = await requestService.UpdateAsync(dto, cancellationToken);
+            if (result <= 0)
+                return BadRequest("Failed to update request");
+            return Ok(dto);
+        }
+
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+        {
+            var result = await requestService.DeleteAsync(id, cancellationToken);
+            if (!result)
+                return NotFound();
+            return NoContent();
+        }
+    }
+}

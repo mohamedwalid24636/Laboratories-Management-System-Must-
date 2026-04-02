@@ -1,4 +1,5 @@
 using Domain.RepositoriesAbstractions;
+using Laboratories.Management.System.OpenApi;
 using Laboratories.Management.System.Middlewares;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Data.DbContexts;
@@ -42,6 +43,17 @@ namespace Laboratories.Management.System
             builder.Services.AddScoped<ILabService, LabService>();
             builder.Services.AddScoped<IDeviceService, DeviceService>();
             builder.Services.AddScoped<IFacilityService, FacilityService>();
+            builder.Services.AddScoped<IBuildingService, BuildingService>();
+            builder.Services.AddScoped<ICategoryService, CategoryService>();
+            builder.Services.AddScoped<IHardwareService, HardwareService>();
+            builder.Services.AddScoped<ISoftwareService, SoftwareService>();
+            builder.Services.AddScoped<IReportService, ReportService>();
+            builder.Services.AddScoped<IRequestService, RequestService>();
+            builder.Services.AddScoped<IStudentIssueService, StudentIssueService>();
+            builder.Services.AddScoped<IImageService, ImageService>();
+            builder.Services.AddScoped<ITimeSlotService, TimeSlotService>();
+            builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+            builder.Services.AddScoped<IMintorReportService, MintorReportService>();
 
             #endregion Services Container
 
