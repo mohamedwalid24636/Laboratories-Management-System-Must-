@@ -2,7 +2,7 @@
 
 namespace Domain.Models
 {
-    public class Appiontment : BaseEntity<int>
+    public class Appointment : BaseEntity<int>
     {
 
         public DateTime Date { get; set; }
@@ -15,13 +15,13 @@ namespace Domain.Models
         public User? Teacher { get; set; }
 
 
-        // Lab <Has>  Appionments 
+        // Lab <Has> Appointments
         public int LabId { get; set; }    //FK
         public Lab Lab { get; set; } = null!;
 
 
-        // Appiontmetn <Has>  Appiontment_TimeSlot_Table
-        [InverseProperty(nameof(Appointment_TimeSlote_Table.Appointment))]
-        public ICollection<Appointment_TimeSlote_Table> appointment_TimeSlote_Table { get; set; } = new List<Appointment_TimeSlote_Table>();
+        // Appointment <Has> Appointment_TimeSlot_Table
+        [InverseProperty(nameof(Appointment_TimeSlot_Table.Appointment))]
+        public ICollection<Appointment_TimeSlot_Table> AppointmentTimeSlots { get; set; } = new List<Appointment_TimeSlot_Table>();
     }
 }

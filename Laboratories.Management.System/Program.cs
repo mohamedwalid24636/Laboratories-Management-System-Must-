@@ -54,7 +54,7 @@ namespace Laboratories.Management.System
             builder.Services.AddScoped<IImageService, ImageService>();
             builder.Services.AddScoped<ITimeSlotService, TimeSlotService>();
             builder.Services.AddScoped<IAppointmentService, AppointmentService>();
-            builder.Services.AddScoped<IMintorReportService, MintorReportService>();
+            builder.Services.AddScoped<IMentorReportService, MentorReportService>();
 
             #endregion Services Container
 

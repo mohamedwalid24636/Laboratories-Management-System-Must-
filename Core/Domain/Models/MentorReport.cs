@@ -1,6 +1,6 @@
 ﻿namespace Domain.Models
 {
-    public class MintorReport : BaseEntity<int>
+    public class MentorReport : BaseEntity<int>
     {
         public string State { get; set; } = string.Empty;
         public string RequiredSoftWare { get; set; } = string.Empty;
@@ -9,11 +9,11 @@
 
 
 
-        // Admin     <Manage>      MintorReport
+        // Admin     <Manage>      MentorReport
         public int? AdminId { get; set; }     //FK
         public User? Admin { get; set; }
 
-        // Teatcher    <Submite>     MintorReport 
+        // Teatcher    <Submite>     MentorReport 
 
         public int TeatcherId { get; set; }     //FK                   If Fk => Non-Nullable    -> OnDelede.CaseCade
                                                 //If FK => Nullable        -> OnDelete.NoAction

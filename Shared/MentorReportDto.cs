@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Shared
 {
-    public class MintorReportDto
+    public class MentorReportDto
     {
         public int Id { get; set; }
 

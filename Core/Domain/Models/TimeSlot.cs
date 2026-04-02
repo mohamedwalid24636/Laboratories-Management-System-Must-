@@ -8,9 +8,9 @@ namespace Domain.Models
         public int EndTime { get; set; }
 
 
-        // TimeSlote <Has>  Appiontment_TimeSlot_Table
-        [InverseProperty(nameof(Appointment_TimeSlote_Table.TimeSlote))]
-        public ICollection<Appointment_TimeSlote_Table> Appointment_TimeSlotes { get; set; } = new List<Appointment_TimeSlote_Table>();
+        // TimeSlot <Has> Appointment_TimeSlot_Table
+        [InverseProperty(nameof(Appointment_TimeSlot_Table.TimeSlot))]
+        public ICollection<Appointment_TimeSlot_Table> Appointment_TimeSlots { get; set; } = new List<Appointment_TimeSlot_Table>();
 
     }
 }

@@ -5,12 +5,12 @@ using Shared;
 
 namespace Services
 {
-    public class AppointmentService : GenericService<Appiontment, int, AppointmentDto>, IAppointmentService
+    public class AppointmentService : GenericService<Appointment, int, AppointmentDto>, IAppointmentService
     {
         public AppointmentService(IUnitOfWork unitOfWork)
             : base(
                   unitOfWork,
-                  dto => new Appiontment
+                  dto => new Appointment
                   {
                       Id = dto.Id,
                       Date = dto.Date,

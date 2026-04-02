@@ -10,8 +10,8 @@ namespace Persistence.Data.DbContexts
         {
         }
 
-        public DbSet<Appiontment> Appiontments { get; set; }
-        public DbSet<Appointment_TimeSlote_Table> Applications { get; set; }
+        public DbSet<Appointment> Appointments { get; set; }
+        public DbSet<Appointment_TimeSlot_Table> Applications { get; set; }
         public DbSet<Building> Buildings { get; set; }
         public DbSet<Device> Devices { get; set; }
         public DbSet<Device_Hardware_Table> Devices_Hardware { get; set; }
@@ -20,7 +20,7 @@ namespace Persistence.Data.DbContexts
         public DbSet<Image> Images { get; set; }
         public DbSet<Lab> Labs { get; set; }
         public DbSet<Lab_Facility_Table> Labs_Facilities { get; set; }
-        public DbSet<MintorReport> MintorReports { get; set; }
+        public DbSet<MentorReport> MentorReports { get; set; }
         public DbSet<Software> Softwares { get; set; }
         public DbSet<StudentIssue> StudentIssues { get; set; }
         public DbSet<TimeSlot> Timeslots { get; set; }
@@ -65,19 +65,19 @@ namespace Persistence.Data.DbContexts
                 .HasForeignKey(x => x.SoftwareId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<Appointment_TimeSlote_Table>()
-                .HasKey(x => new { x.AppointmentId, x.TimeSloteId });
+            modelBuilder.Entity<Appointment_TimeSlot_Table>()
+                .HasKey(x => new { x.AppointmentId, x.TimeSlotId });
 
-            modelBuilder.Entity<Appointment_TimeSlote_Table>()
+            modelBuilder.Entity<Appointment_TimeSlot_Table>()
                 .HasOne(x => x.Appointment)
-                .WithMany(x => x.appointment_TimeSlote_Table)
+                .WithMany(x => x.AppointmentTimeSlots)
                 .HasForeignKey(x => x.AppointmentId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<Appointment_TimeSlote_Table>()
-                .HasOne(x => x.TimeSlote)
-                .WithMany(x => x.Appointment_TimeSlotes)
-                .HasForeignKey(x => x.TimeSloteId)
+            modelBuilder.Entity<Appointment_TimeSlot_Table>()
+                .HasOne(x => x.TimeSlot)
+                .WithMany(x => x.Appointment_TimeSlots)
+                .HasForeignKey(x => x.TimeSlotId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Lab_Facility_Table>()

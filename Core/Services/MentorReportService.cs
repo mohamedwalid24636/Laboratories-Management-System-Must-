@@ -5,12 +5,12 @@ using Shared;
 
 namespace Services
 {
-    public class MintorReportService : GenericService<MintorReport, int, MintorReportDto>, IMintorReportService
+    public class MentorReportService : GenericService<MentorReport, int, MentorReportDto>, IMentorReportService
     {
-        public MintorReportService(IUnitOfWork unitOfWork)
+        public MentorReportService(IUnitOfWork unitOfWork)
             : base(
                   unitOfWork,
-                  dto => new MintorReport
+                  dto => new MentorReport
                   {
                       Id = dto.Id,
                       State = dto.State,
@@ -20,7 +20,7 @@ namespace Services
                       AdminId = dto.AdminId,
                       TeatcherId = dto.TeacherId
                   },
-                  entity => new MintorReportDto
+                  entity => new MentorReportDto
                   {
                       Id = entity.Id,
                       State = entity.State,
