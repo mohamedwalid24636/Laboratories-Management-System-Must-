@@ -8,8 +8,18 @@ namespace Shared
 {
     public class UserDto
     {
-        public string Name { get; set; }
-        public string Email { get; set; }
-        public string Role { get; set; } // Enum
+        public int Id { get; set; }
+
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.MaxLength(200)]
+        public string Name { get; set; } = string.Empty;
+
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.EmailAddress]
+        public string Email { get; set; } = string.Empty;
+
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.MaxLength(100)]
+        public string Role { get; set; } = string.Empty; // Enum
     }
 }

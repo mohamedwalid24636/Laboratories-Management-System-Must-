@@ -2,8 +2,8 @@
 {
     public enum RequestStatus
     {
-        Approvred,
-        Rejected,
-        Pending
+        Approvred = 1,
+        Rejected = 2,
+        Pending = 3
     }
 }

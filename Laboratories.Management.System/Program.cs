@@ -1,7 +1,10 @@
 using Domain.RepositoriesAbstractions;
+using Laboratories.Management.System.Middlewares;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Data.DbContexts;
 using Persistence.Repositories;
+using Services;
+using Services.Abstractions;
 
 namespace Laboratories.Management.System
 {
@@ -15,6 +18,7 @@ namespace Laboratories.Management.System
 
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddProblemDetails();
 
             builder.Services.AddSwaggerGen(c =>
             {
@@ -34,6 +38,10 @@ namespace Laboratories.Management.System
 
             /*Allow Dependency Injection*/
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddScoped<IStudentService, StudentService>();
+            builder.Services.AddScoped<ILabService, LabService>();
+            builder.Services.AddScoped<IDeviceService, DeviceService>();
+            builder.Services.AddScoped<IFacilityService, FacilityService>();
 
             #endregion Services Container
 
@@ -49,6 +57,7 @@ namespace Laboratories.Management.System
                 });
             }
 
+            app.UseMiddleware<GlobalExceptionMiddleware>();
             app.UseHttpsRedirection();
             app.UseAuthorization();
             app.MapControllers();

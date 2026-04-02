@@ -15,8 +15,8 @@ namespace Services
         public StudentService(IUnitOfWork unitOfWork)
             : base(
                   unitOfWork,
-                  dto => new User { Name = dto.Name, Email = dto.Email, Role = dto.Role },
-                  entity => new UserDto { Name = entity.Name, Email = entity.Email, Role = entity.Role }
+                  dto => new User { Id = dto.Id, Name = dto.Name, Email = dto.Email, Role = dto.Role },
+                  entity => new UserDto { Id = entity.Id, Name = entity.Name, Email = entity.Email, Role = entity.Role }
               )
         {
         }

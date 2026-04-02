@@ -2,11 +2,11 @@
 {
     public enum ReportType
     {
-        Software,
-        Hardware,
-        Network,
-        Safety,
-        Security,
-        Other
+        Software = 1,
+        Hardware = 2,
+        Network = 3,
+        Safety = 4,
+        Security = 5,
+        Other = 6
     }
 }

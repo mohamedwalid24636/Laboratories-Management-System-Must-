@@ -2,8 +2,8 @@
 {
     public enum ReportStatus
     {
-        Open,
-        Resolved,
-        InProgress
+        Open = 1,
+        Resolved = 2,
+        InProgress = 3
     }
 }
