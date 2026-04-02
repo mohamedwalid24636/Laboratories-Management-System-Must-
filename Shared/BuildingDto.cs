@@ -6,13 +6,7 @@ namespace Shared
     {
         public int Id { get; set; }
 
-        [Required]
-        [MaxLength(500)]
-        public string Location { get; set; } = string.Empty;
-
-        [Required]
-        [MaxLength(100)]
-        public string LabNumber { get; set; } = string.Empty;
+        public int NumberOfLabs { get; set; }
 
         [Required]
         [MaxLength(200)]
