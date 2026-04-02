@@ -7,6 +7,7 @@ namespace Shared
         public int Id { get; set; }
 
         public int NumberOfLabs { get; set; }
+        public int NumberOfFloors { get; set; }
 
         [Required]
         [MaxLength(200)]

@@ -6,6 +6,7 @@ namespace Domain.Models
     {
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
+        public int NumberOfFloors { get; set; }
         public string FloorDistribution { get; set; } = string.Empty;
 
         // Building <Has>  Labs 

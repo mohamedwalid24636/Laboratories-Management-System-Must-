@@ -94,6 +94,9 @@ namespace Persistence.Data.Migrations.StoreMigrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("NumberOfFloors")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("Buildings");

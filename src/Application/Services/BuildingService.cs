@@ -18,6 +18,7 @@ namespace Services
                       Name = dto.Name,
                       Description = dto.Description,
                       FloorDistribution = dto.FloorDistribution,
+                      NumberOfFloors = dto.NumberOfFloors,
                   },
                   entity => new BuildingDto
                   {
@@ -26,6 +27,7 @@ namespace Services
                       Name = entity.Name,
                       Description = entity.Description,
                       FloorDistribution = entity.FloorDistribution,
+                      NumberOfFloors = entity.NumberOfFloors,
                   }
               )
         {
@@ -51,6 +53,7 @@ namespace Services
                 Name = entity.Name,
                 Description = entity.Description,
                 FloorDistribution = entity.FloorDistribution,
+                NumberOfFloors = entity.NumberOfFloors,
             });
         }
 
@@ -73,6 +76,7 @@ namespace Services
                 Name = entity.Name,
                 Description = entity.Description,
                 FloorDistribution = entity.FloorDistribution,
+                NumberOfFloors = entity.NumberOfFloors,
             };
         }
     }

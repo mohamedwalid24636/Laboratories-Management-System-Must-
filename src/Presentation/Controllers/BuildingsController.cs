@@ -33,6 +33,7 @@ namespace Presentation.Controllers
             {
                 Id = 0,
                 NumberOfLabs = 0,
+                NumberOfFloors = createDto.NumberOfFloors,
                 Name = createDto.Name,
                 Description = createDto.Description,
                 FloorDistribution = createDto.FloorDistribution
@@ -58,7 +59,8 @@ namespace Presentation.Controllers
                 NumberOfLabs = existing.NumberOfLabs,
                 Name = updateDto.Name,
                 Description = updateDto.Description,
-                FloorDistribution = updateDto.FloorDistribution
+                FloorDistribution = updateDto.FloorDistribution,
+                NumberOfFloors = updateDto.NumberOfFloors
             };
 
             var result = await buildingService.UpdateAsync(dto, cancellationToken);
