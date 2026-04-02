@@ -27,8 +27,15 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] DeviceDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] DeviceCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new DeviceDto
+            {
+                Name = createDto.Name,
+                Status = createDto.Status,
+                LabId = createDto.LabId
+            };
+
             var result = await deviceService.AddAsync(dto, cancellationToken);
 
             if (result <= 0)
@@ -38,12 +45,15 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] DeviceDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] DeviceUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-
-            dto.Id = id;
+            var dto = new DeviceDto
+            {
+                Id = id,
+                Name = updateDto.Name,
+                Status = updateDto.Status,
+                LabId = updateDto.LabId
+            };
 
             var existing = await deviceService.GetByIdAsync(id, cancellationToken);
             if (existing is null)

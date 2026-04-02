@@ -25,8 +25,14 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] ImageDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] ImageCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new ImageDto
+            {
+                ImgUrl = createDto.ImgUrl,
+                LabId = createDto.LabId
+            };
+
             var result = await imageService.AddAsync(dto, cancellationToken);
             if (result <= 0)
                 return BadRequest("Failed to create image");
@@ -34,11 +40,15 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] ImageDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] ImageUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-            dto.Id = id;
+            var dto = new ImageDto
+            {
+                Id = id,
+                ImgUrl = updateDto.ImgUrl,
+                LabId = updateDto.LabId
+            };
+
             var existing = await imageService.GetByIdAsync(id, cancellationToken);
             if (existing is null)
                 return NotFound();

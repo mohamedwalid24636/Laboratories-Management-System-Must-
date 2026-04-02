@@ -2,10 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Shared
 {
-    public class MentorReportDto
+    public class MentorReportCreateDto
     {
-        public int Id { get; set; }
-
         [Required]
         [MaxLength(200)]
         public string State { get; set; } = string.Empty;

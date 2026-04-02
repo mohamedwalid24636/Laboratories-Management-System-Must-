@@ -25,8 +25,18 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] MentorReportDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] MentorReportCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new MentorReportDto
+            {
+                State = createDto.State,
+                RequiredSoftWare = createDto.RequiredSoftWare,
+                RequiredHardWare = createDto.RequiredHardWare,
+                CreatedAt = createDto.CreatedAt,
+                AdminId = createDto.AdminId,
+                TeacherId = createDto.TeacherId
+            };
+
             var result = await mentorReportService.AddAsync(dto, cancellationToken);
             if (result <= 0)
                 return BadRequest("Failed to create mentor report");
@@ -34,11 +44,19 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] MentorReportDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] MentorReportUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-            dto.Id = id;
+            var dto = new MentorReportDto
+            {
+                Id = id,
+                State = updateDto.State,
+                RequiredSoftWare = updateDto.RequiredSoftWare,
+                RequiredHardWare = updateDto.RequiredHardWare,
+                CreatedAt = updateDto.CreatedAt,
+                AdminId = updateDto.AdminId,
+                TeacherId = updateDto.TeacherId
+            };
+
             var existing = await mentorReportService.GetByIdAsync(id, cancellationToken);
             if (existing is null)
                 return NotFound();

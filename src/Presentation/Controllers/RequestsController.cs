@@ -25,8 +25,17 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] RequestDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] RequestCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new RequestDto
+            {
+                Description = createDto.Description,
+                Status = createDto.Status,
+                Date = createDto.Date,
+                UserId = createDto.UserId,
+                DeviceId = createDto.DeviceId
+            };
+
             var result = await requestService.AddAsync(dto, cancellationToken);
             if (result <= 0)
                 return BadRequest("Failed to create request");
@@ -34,11 +43,18 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] RequestDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] RequestUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-            dto.Id = id;
+            var dto = new RequestDto
+            {
+                Id = id,
+                Description = updateDto.Description,
+                Status = updateDto.Status,
+                Date = updateDto.Date,
+                UserId = updateDto.UserId,
+                DeviceId = updateDto.DeviceId
+            };
+
             var existing = await requestService.GetByIdAsync(id, cancellationToken);
             if (existing is null)
                 return NotFound();

@@ -45,7 +45,7 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] CategoryCreateDto updateDto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] CategoryUpdateDto updateDto, CancellationToken cancellationToken)
         {
             var existing = await categoryService.GetByIdAsync(id, cancellationToken);
             if (existing is null)

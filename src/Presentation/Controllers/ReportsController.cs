@@ -25,8 +25,19 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] ReportDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] ReportCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new ReportDto
+            {
+                Description = createDto.Description,
+                Status = createDto.Status,
+                Type = createDto.Type,
+                Date = createDto.Date,
+                UserId = createDto.UserId,
+                DeviceId = createDto.DeviceId,
+                LabId = createDto.LabId
+            };
+
             var result = await reportService.AddAsync(dto, cancellationToken);
             if (result <= 0)
                 return BadRequest("Failed to create report");
@@ -34,11 +45,20 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] ReportDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] ReportUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-            dto.Id = id;
+            var dto = new ReportDto
+            {
+                Id = id,
+                Description = updateDto.Description,
+                Status = updateDto.Status,
+                Type = updateDto.Type,
+                Date = updateDto.Date,
+                UserId = updateDto.UserId,
+                DeviceId = updateDto.DeviceId,
+                LabId = updateDto.LabId
+            };
+
             var existing = await reportService.GetByIdAsync(id, cancellationToken);
             if (existing is null)
                 return NotFound();

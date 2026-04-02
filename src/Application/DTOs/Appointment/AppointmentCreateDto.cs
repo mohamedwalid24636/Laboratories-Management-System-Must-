@@ -2,10 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Shared
 {
-    public class AppointmentDto
+    public class AppointmentCreateDto
     {
-        public int Id { get; set; }
-
         [Required]
         public DateTime Date { get; set; }
 

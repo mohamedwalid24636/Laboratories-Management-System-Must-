@@ -25,8 +25,14 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] TimeSlotDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] TimeSlotCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new TimeSlotDto
+            {
+                StartTime = createDto.StartTime,
+                EndTime = createDto.EndTime
+            };
+
             var result = await timeSlotService.AddAsync(dto, cancellationToken);
             if (result <= 0)
                 return BadRequest("Failed to create time slot");
@@ -34,11 +40,15 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] TimeSlotDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] TimeSlotUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-            dto.Id = id;
+            var dto = new TimeSlotDto
+            {
+                Id = id,
+                StartTime = updateDto.StartTime,
+                EndTime = updateDto.EndTime
+            };
+
             var existing = await timeSlotService.GetByIdAsync(id, cancellationToken);
             if (existing is null)
                 return NotFound();

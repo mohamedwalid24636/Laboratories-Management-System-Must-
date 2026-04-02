@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Shared
 {
-    public class FacilityDto
+    public class HardwareDto
     {
         public int Id { get; set; }
 

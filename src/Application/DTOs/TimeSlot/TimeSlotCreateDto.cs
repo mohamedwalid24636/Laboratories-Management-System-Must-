@@ -2,10 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Shared
 {
-    public class TimeSlotDto
+    public class TimeSlotCreateDto
     {
-        public int Id { get; set; }
-
         [Range(0, 23)]
         public int StartTime { get; set; }
 

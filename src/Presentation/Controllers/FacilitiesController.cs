@@ -27,8 +27,13 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] FacilityDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] FacilityCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new FacilityDto
+            {
+                Name = createDto.Name
+            };
+
             var result = await facilityService.AddAsync(dto, cancellationToken);
 
             if (result <= 0)
@@ -38,12 +43,13 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] FacilityDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] FacilityUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-
-            dto.Id = id;
+            var dto = new FacilityDto
+            {
+                Id = id,
+                Name = updateDto.Name
+            };
 
             var existing = await facilityService.GetByIdAsync(id, cancellationToken);
             if (existing is null)

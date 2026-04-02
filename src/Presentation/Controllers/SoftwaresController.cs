@@ -25,8 +25,13 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] SoftwareDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] SoftwareCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new SoftwareDto
+            {
+                JsonResponse = createDto.JsonResponse
+            };
+
             var result = await softwareService.AddAsync(dto, cancellationToken);
             if (result <= 0)
                 return BadRequest("Failed to create software");
@@ -34,11 +39,14 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] SoftwareDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] SoftwareUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-            dto.Id = id;
+            var dto = new SoftwareDto
+            {
+                Id = id,
+                JsonResponse = updateDto.JsonResponse
+            };
+
             var existing = await softwareService.GetByIdAsync(id, cancellationToken);
             if (existing is null)
                 return NotFound();

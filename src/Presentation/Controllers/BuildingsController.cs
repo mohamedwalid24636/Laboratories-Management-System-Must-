@@ -47,7 +47,7 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] BuildingCreateDto updateDto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] BuildingUpdateDto updateDto, CancellationToken cancellationToken)
         {
             var existing = await buildingService.GetByIdAsync(id, cancellationToken);
             if (existing is null)

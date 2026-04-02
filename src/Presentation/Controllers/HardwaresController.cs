@@ -25,8 +25,13 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] HardwareDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] HardwareCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new HardwareDto
+            {
+                Name = createDto.Name
+            };
+
             var result = await hardwareService.AddAsync(dto, cancellationToken);
             if (result <= 0)
                 return BadRequest("Failed to create hardware");
@@ -34,11 +39,14 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] HardwareDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] HardwareUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-            dto.Id = id;
+            var dto = new HardwareDto
+            {
+                Id = id,
+                Name = updateDto.Name
+            };
+
             var existing = await hardwareService.GetByIdAsync(id, cancellationToken);
             if (existing is null)
                 return NotFound();

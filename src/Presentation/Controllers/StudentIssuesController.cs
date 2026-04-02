@@ -25,8 +25,16 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] StudentIssueDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] StudentIssueCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new StudentIssueDto
+            {
+                IssueType = createDto.IssueType,
+                Description = createDto.Description,
+                CreatedAt = createDto.CreatedAt,
+                UserId = createDto.UserId
+            };
+
             var result = await studentIssueService.AddAsync(dto, cancellationToken);
             if (result <= 0)
                 return BadRequest("Failed to create student issue");
@@ -34,11 +42,17 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] StudentIssueDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] StudentIssueUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-            dto.Id = id;
+            var dto = new StudentIssueDto
+            {
+                Id = id,
+                IssueType = updateDto.IssueType,
+                Description = updateDto.Description,
+                CreatedAt = updateDto.CreatedAt,
+                UserId = updateDto.UserId
+            };
+
             var existing = await studentIssueService.GetByIdAsync(id, cancellationToken);
             if (existing is null)
                 return NotFound();

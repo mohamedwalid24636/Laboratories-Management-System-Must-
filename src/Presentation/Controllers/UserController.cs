@@ -36,8 +36,15 @@ namespace Presentation.Controllers
 
         // POST: api/user
         [HttpPost]
-        public async Task<IActionResult> Create(UserDto dto)
+        public async Task<IActionResult> Create(UserCreateDto createDto)
         {
+            var dto = new UserDto
+            {
+                Name = createDto.Name,
+                Email = createDto.Email,
+                Role = createDto.Role
+            };
+
             var result = await _StudentService.AddAsync(dto);
 
             if (result > 0)
@@ -48,8 +55,16 @@ namespace Presentation.Controllers
 
         // PUT: api/user
         [HttpPut]
-        public async Task<IActionResult> Update(UserDto dto)
+        public async Task<IActionResult> Update(UserUpdateDto updateDto)
         {
+            var dto = new UserDto
+            {
+                Id = updateDto.Id,
+                Name = updateDto.Name,
+                Email = updateDto.Email,
+                Role = updateDto.Role
+            };
+
             var result = await _StudentService.UpdateAsync(dto);
 
             if (result > 0)

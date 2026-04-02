@@ -3,10 +3,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Shared
 {
-    public class RequestDto
+    public class RequestCreateDto
     {
-        public int Id { get; set; }
-
         [Required]
         [MaxLength(1000)]
         public string Description { get; set; } = string.Empty;

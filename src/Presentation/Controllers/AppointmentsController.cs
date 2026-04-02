@@ -25,8 +25,18 @@ namespace Presentation.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] AppointmentDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create([FromBody] AppointmentCreateDto createDto, CancellationToken cancellationToken)
         {
+            var dto = new AppointmentDto
+            {
+                Date = createDto.Date,
+                State = createDto.State,
+                Purpose = createDto.Purpose,
+                ReservationDate = createDto.ReservationDate,
+                TeacherId = createDto.TeacherId,
+                LabId = createDto.LabId
+            };
+
             var result = await appointmentService.AddAsync(dto, cancellationToken);
             if (result <= 0)
                 return BadRequest("Failed to create appointment");
@@ -34,11 +44,19 @@ namespace Presentation.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, [FromBody] AppointmentDto dto, CancellationToken cancellationToken)
+        public async Task<IActionResult> Update(int id, [FromBody] AppointmentUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            if (dto.Id != 0 && dto.Id != id)
-                return BadRequest("Route id does not match payload id");
-            dto.Id = id;
+            var dto = new AppointmentDto
+            {
+                Id = id,
+                Date = updateDto.Date,
+                State = updateDto.State,
+                Purpose = updateDto.Purpose,
+                ReservationDate = updateDto.ReservationDate,
+                TeacherId = updateDto.TeacherId,
+                LabId = updateDto.LabId
+            };
+
             var existing = await appointmentService.GetByIdAsync(id, cancellationToken);
             if (existing is null)
                 return NotFound();
