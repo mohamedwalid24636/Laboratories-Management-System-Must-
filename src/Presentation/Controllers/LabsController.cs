@@ -29,18 +29,7 @@ namespace Presentation.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] LabCreateDto createDto, CancellationToken cancellationToken)
         {
-            var dto = new LabDto
-            {
-                Name = createDto.Name,
-                Description = createDto.Description,
-                Floor = createDto.Floor,
-                Code = createDto.Code,
-                Capacity = createDto.Capacity,
-                BuildingId = createDto.BuildingId,
-                CategoryId = createDto.CategoryId
-            };
-
-            var result = await labService.AddAsync(dto, cancellationToken);
+            var result = await labService.AddAsync(createDto, cancellationToken);
 
             if (result <= 0)
                 return BadRequest("Failed to create lab");
@@ -51,27 +40,16 @@ namespace Presentation.Controllers
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(int id, [FromBody] LabUpdateDto updateDto, CancellationToken cancellationToken)
         {
-            var dto = new LabDto
-            {
-                Id = id,
-                Name = updateDto.Name,
-                Description = updateDto.Description,
-                Floor = updateDto.Floor,
-                Code = updateDto.Code,
-                Capacity = updateDto.Capacity,
-                BuildingId = updateDto.BuildingId,
-                CategoryId = updateDto.CategoryId
-            };
-
             var existing = await labService.GetByIdAsync(id, cancellationToken);
             if (existing is null)
                 return NotFound();
 
-            var result = await labService.UpdateAsync(dto, cancellationToken);
+            var result = await labService.UpdateAsync(id, updateDto, cancellationToken);
             if (result <= 0)
                 return BadRequest("Failed to update lab");
 
-            return Ok(dto);
+            var updatedLab = await labService.GetByIdAsync(id, cancellationToken);
+            return updatedLab is null ? NotFound() : Ok(updatedLab);
         }
 
         [HttpDelete("{id:int}")]

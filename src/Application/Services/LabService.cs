@@ -5,35 +5,164 @@ using Shared;
 
 namespace Services
 {
-    public class LabService : GenericService<Lab, int, LabDto>, ILabService
+    public class LabService(IUnitOfWork unitOfWork, ILabReadRepository labReadRepository) : ILabService
     {
-        public LabService(IUnitOfWork unitOfWork)
-            : base(
-                  unitOfWork,
-                  dto => new Lab
-                  {
-                      Id = dto.Id,
-                      Name = dto.Name,
-                      Description = dto.Description,
-                      Floor = dto.Floor,
-                      Code = dto.Code,
-                      Capacity = dto.Capacity,
-                      BuildingId = dto.BuildingId,
-                      CategoryId = dto.CategoryId
-                  },
-                  entity => new LabDto
-                  {
-                      Id = entity.Id,
-                      Name = entity.Name,
-                      Description = entity.Description,
-                      Floor = entity.Floor,
-                      Code = entity.Code,
-                      Capacity = entity.Capacity,
-                      BuildingId = entity.BuildingId,
-                      CategoryId = entity.CategoryId
-                  }
-              )
+        public async Task<IEnumerable<LabDto>> GetAllAsync(CancellationToken cancellationToken = default)
         {
+            var labs = await labReadRepository.GetAllAsync(cancellationToken);
+            return labs.Select(MapToDto);
+        }
+
+        public async Task<LabDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+        {
+            var lab = await labReadRepository.GetByIdAsync(id, cancellationToken);
+            return lab is null ? null : MapToDto(lab);
+        }
+
+        public async Task<int> AddAsync(LabCreateDto dto, CancellationToken cancellationToken = default)
+        {
+            var entity = MapToEntity(dto);
+            var repository = unitOfWork.GetRepository<Lab, int>();
+
+            await repository.AddAsync(entity);
+            return await unitOfWork.SaveChangesAsync();
+        }
+
+        public async Task<int> UpdateAsync(int id, LabUpdateDto dto, CancellationToken cancellationToken = default)
+        {
+            var repository = unitOfWork.GetRepository<Lab, int>();
+            var existing = await repository.GetByIdAsync(id);
+
+            if (existing is null)
+                return 0;
+
+            var entity = MapToEntity(dto, id);
+            repository.Update(entity);
+
+            return await unitOfWork.SaveChangesAsync();
+        }
+
+        public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
+        {
+            var repository = unitOfWork.GetRepository<Lab, int>();
+            var entity = await repository.GetByIdAsync(id);
+
+            if (entity is null)
+                return false;
+
+            repository.Delete(entity);
+            return await unitOfWork.SaveChangesAsync() > 0;
+        }
+
+        private static Lab MapToEntity(LabCreateDto dto)
+        {
+            return MapToEntityInternal(
+                id: 0,
+                name: dto.Name,
+                description: dto.Description,
+                floor: dto.Floor,
+                capacity: dto.Capacity,
+                buildingId: dto.BuildingId,
+                categoryId: dto.CategoryId,
+                devices: dto.Devices,
+                imageUrls: dto.ImageUrls,
+                facilityIds: dto.FacilityIds);
+        }
+
+        private static Lab MapToEntity(LabUpdateDto dto, int id)
+        {
+            return MapToEntityInternal(
+                id: id,
+                name: dto.Name,
+                description: dto.Description,
+                floor: dto.Floor,
+                capacity: dto.Capacity,
+                buildingId: dto.BuildingId,
+                categoryId: dto.CategoryId,
+                devices: dto.Devices,
+                imageUrls: dto.ImageUrls,
+                facilityIds: dto.FacilityIds);
+        }
+
+        private static Lab MapToEntityInternal(
+            int id,
+            string name,
+            string description,
+            int floor,
+            int capacity,
+            int buildingId,
+            int categoryId,
+            ICollection<LabDeviceInputDto> devices,
+            ICollection<string> imageUrls,
+            ICollection<int> facilityIds)
+        {
+            var lab = new Lab
+            {
+                Id = id,
+                Name = name,
+                Description = description,
+                Floor = floor,
+                Capacity = capacity,
+                BuildingId = buildingId,
+                CategoryId = categoryId
+            };
+
+            lab.Devices = devices
+                .Select(device => new Device
+                {
+                    Name = device.Name,
+                    Status = device.Status
+                })
+                .ToList();
+
+            lab.Images = imageUrls
+                .Select(imageUrl => new Image
+                {
+                    ImgUrl = imageUrl
+                })
+                .ToList();
+
+            lab.LabFacilities = facilityIds
+                .Select(facilityId => new LabFacility
+                {
+                    FacilityId = facilityId
+                })
+                .ToList();
+
+            return lab;
+        }
+
+        private static LabDto MapToDto(Lab entity)
+        {
+            return new LabDto
+            {
+                Id = entity.Id,
+                Name = entity.Name,
+                Description = entity.Description,
+                Floor = entity.Floor,
+                Capacity = entity.Capacity,
+                BuildingId = entity.BuildingId,
+                CategoryId = entity.CategoryId,
+                Devices = entity.Devices
+                    .Select(device => new DeviceDto
+                    {
+                        Id = device.Id,
+                        Name = device.Name,
+                        Status = device.Status,
+                        LabId = device.LabId
+                    })
+                    .ToList(),
+                Facilities = entity.LabFacilities
+                    .Select(labFacility => new FacilityDto
+                    {
+                        Id = labFacility.FacilityId,
+                        Name = labFacility.Facility.Name
+                    })
+                    .ToList(),
+                ImageUrls = entity.Images
+                    .Select(image => image.ImgUrl)
+                    .ToList()
+            };
         }
     }
 }

@@ -13,13 +13,7 @@ namespace Shared
         [MaxLength(1000)]
         public string Description { get; set; } = string.Empty;
 
-        [Required]
-        [MaxLength(50)]
-        public string Floor { get; set; } = string.Empty;
-
-        [Required]
-        [MaxLength(50)]
-        public string Code { get; set; } = string.Empty;
+        public int Floor { get; set; }
 
         [Range(1, int.MaxValue)]
         public int Capacity { get; set; }
@@ -29,5 +23,11 @@ namespace Shared
 
         [Range(1, int.MaxValue)]
         public int CategoryId { get; set; }
+
+        public ICollection<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
+
+        public ICollection<FacilityDto> Facilities { get; set; } = new List<FacilityDto>();
+
+        public ICollection<string> ImageUrls { get; set; } = new List<string>();
     }
 }

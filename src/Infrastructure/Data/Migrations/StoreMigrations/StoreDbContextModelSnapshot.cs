@@ -56,7 +56,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("TeacherId");
 
-                    b.ToTable("Appointments");
+                    b.ToTable("Appointments", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.AppointmentTimeSlot", b =>
@@ -71,7 +71,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("TimeSlotId");
 
-                    b.ToTable("Applications");
+                    b.ToTable("Applications", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Building", b =>
@@ -99,7 +99,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Buildings");
+                    b.ToTable("Buildings", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Category", b =>
@@ -120,7 +120,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories");
+                    b.ToTable("Categories", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Device", b =>
@@ -145,7 +145,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("LabId");
 
-                    b.ToTable("Devices");
+                    b.ToTable("Devices", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.DeviceHardware", b =>
@@ -160,7 +160,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("HardwareId");
 
-                    b.ToTable("Devices_Hardware");
+                    b.ToTable("Devices_Hardware", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.DeviceSoftware", b =>
@@ -175,7 +175,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("SoftwareId");
 
-                    b.ToTable("Devices_software");
+                    b.ToTable("Devices_software", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Facility", b =>
@@ -192,7 +192,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Facilities");
+                    b.ToTable("Facilities", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Hardware", b =>
@@ -209,7 +209,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Hardwares");
+                    b.ToTable("Hardwares", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Image", b =>
@@ -231,7 +231,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("LabId");
 
-                    b.ToTable("Images");
+                    b.ToTable("Images", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Lab", b =>
@@ -251,17 +251,12 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Floor")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Floor")
+                        .HasColumnType("int");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -273,7 +268,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("Labs");
+                    b.ToTable("Labs", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.LabFacility", b =>
@@ -288,7 +283,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("FacilityId");
 
-                    b.ToTable("Labs_Facilities");
+                    b.ToTable("Labs_Facilities", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.MentorReport", b =>
@@ -326,7 +321,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("TeatcherId");
 
-                    b.ToTable("MentorReports");
+                    b.ToTable("MentorReports", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Report", b =>
@@ -367,7 +362,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Reports");
+                    b.ToTable("Reports", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Request", b =>
@@ -400,7 +395,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Requests");
+                    b.ToTable("Requests", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Software", b =>
@@ -416,7 +411,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Softwares");
+                    b.ToTable("Softwares", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.StudentIssue", b =>
@@ -445,7 +440,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("StudentIssues");
+                    b.ToTable("StudentIssues", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.TimeSlot", b =>
@@ -464,7 +459,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Timeslots");
+                    b.ToTable("Timeslots", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.User", b =>
@@ -489,7 +484,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Models.Appointment", b =>

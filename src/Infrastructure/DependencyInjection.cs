@@ -17,6 +17,7 @@ namespace Persistence
             });
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<ILabReadRepository, LabReadRepository>();
 
             return services;
         }

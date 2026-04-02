@@ -6,8 +6,7 @@ namespace Domain.Models
     {
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
-        public string Floor { get; set; } = string.Empty;
-        public string Code { get; set; } = string.Empty;
+        public int Floor { get; set; }
         public int Capacity { get; set; }
 
 

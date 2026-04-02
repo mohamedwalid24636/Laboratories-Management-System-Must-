@@ -1,9 +1,13 @@
-using Domain.Models;
 using Shared;
 
 namespace Services.Abstractions
 {
-    public interface ILabService : IGenericService<Lab, int, LabDto>
+    public interface ILabService
     {
+        Task<IEnumerable<LabDto>> GetAllAsync(CancellationToken cancellationToken = default);
+        Task<LabDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+        Task<int> AddAsync(LabCreateDto dto, CancellationToken cancellationToken = default);
+        Task<int> UpdateAsync(int id, LabUpdateDto dto, CancellationToken cancellationToken = default);
+        Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
     }
 }
