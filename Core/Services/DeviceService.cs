@@ -15,7 +15,6 @@ namespace Services
                       Id = dto.Id,
                       Name = dto.Name,
                       Status = dto.Status,
-                      AdminId = dto.AdminId,
                       LabId = dto.LabId
                   },
                   entity => new DeviceDto
@@ -23,7 +22,6 @@ namespace Services
                       Id = entity.Id,
                       Name = entity.Name,
                       Status = entity.Status,
-                      AdminId = entity.AdminId,
                       LabId = entity.LabId
                   }
               )

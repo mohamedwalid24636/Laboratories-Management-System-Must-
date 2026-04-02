@@ -14,8 +14,6 @@ namespace Shared
         [Required]
         public DeviceStatus Status { get; set; } = DeviceStatus.Available;
 
-        public int? AdminId { get; set; }
-
         [Range(1, int.MaxValue)]
         public int LabId { get; set; }
     }

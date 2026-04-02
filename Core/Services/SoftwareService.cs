@@ -14,13 +14,11 @@ namespace Services
                   {
                       Id = dto.Id,
                       jsonresponse = dto.JsonResponse,
-                      AdminId = dto.AdminId
                   },
                   entity => new SoftwareDto
                   {
                       Id = entity.Id,
                       JsonResponse = entity.jsonresponse,
-                      AdminId = entity.AdminId
                   }
               )
         {

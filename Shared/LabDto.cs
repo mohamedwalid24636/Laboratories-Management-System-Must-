@@ -24,8 +24,6 @@ namespace Shared
         [Range(1, int.MaxValue)]
         public int Capacity { get; set; }
 
-        public int? AdminId { get; set; }
-
         [Range(1, int.MaxValue)]
         public int BuildingId { get; set; }
 

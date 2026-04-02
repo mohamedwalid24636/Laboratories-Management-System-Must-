@@ -11,11 +11,6 @@ namespace Domain.Models
         public int Capacity { get; set; }
 
 
-        // Admin   <Manage>   Lab 
-        public int? AdminId { get; set; }
-        public User? Admin { get; set; }
-
-
         // Lab <Has>  Devices 
         [InverseProperty(nameof(Device.Lab))]
         public ICollection<Device> Devices { get; set; } = new List<Device>();

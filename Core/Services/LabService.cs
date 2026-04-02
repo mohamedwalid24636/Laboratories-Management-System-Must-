@@ -18,7 +18,6 @@ namespace Services
                       Floor = dto.Floor,
                       Code = dto.Code,
                       Capacity = dto.Capacity,
-                      AdminId = dto.AdminId,
                       BuildingId = dto.BuildingId,
                       CategoryId = dto.CategoryId
                   },
@@ -30,7 +29,6 @@ namespace Services
                       Floor = entity.Floor,
                       Code = entity.Code,
                       Capacity = entity.Capacity,
-                      AdminId = entity.AdminId,
                       BuildingId = entity.BuildingId,
                       CategoryId = entity.CategoryId
                   }

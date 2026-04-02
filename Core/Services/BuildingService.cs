@@ -18,7 +18,6 @@ namespace Services
                       Name = dto.Name,
                       Description = dto.Description,
                       FloorDistribution = dto.FloorDistribution,
-                      AdminId = dto.AdminId
                   },
                   entity => new BuildingDto
                   {
@@ -28,7 +27,6 @@ namespace Services
                       Name = entity.Name,
                       Description = entity.Description,
                       FloorDistribution = entity.FloorDistribution,
-                      AdminId = entity.AdminId
                   }
               )
         {

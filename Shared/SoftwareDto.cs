@@ -8,7 +8,5 @@ namespace Shared
 
         [MaxLength(2000)]
         public string? JsonResponse { get; set; }
-
-        public int? AdminId { get; set; }
     }
 }

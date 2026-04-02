@@ -16,7 +16,6 @@ namespace Services
                       IssueType = dto.IssueType,
                       Describtion = dto.Description,
                       CreatedAt = dto.CreatedAt,
-                      AdminId = dto.AdminId,
                       UserId = dto.UserId
                   },
                   entity => new StudentIssueDto
@@ -25,7 +24,6 @@ namespace Services
                       IssueType = entity.IssueType,
                       Description = entity.Describtion,
                       CreatedAt = entity.CreatedAt,
-                      AdminId = entity.AdminId,
                       UserId = entity.UserId
                   }
               )

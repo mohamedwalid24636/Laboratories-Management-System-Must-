@@ -14,13 +14,11 @@ namespace Services
                   {
                       Id = dto.Id,
                       Name = dto.Name,
-                      AdminId = dto.AdminId
                   },
                   entity => new HardwareDto
                   {
                       Id = entity.Id,
                       Name = entity.Name,
-                      AdminId = entity.AdminId
                   }
               )
         {

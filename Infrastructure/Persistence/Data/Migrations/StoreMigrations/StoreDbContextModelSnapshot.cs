@@ -82,9 +82,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("AdminId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -106,8 +103,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AdminId");
 
                     b.ToTable("Buildings");
                 });
@@ -141,9 +136,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("AdminId")
-                        .HasColumnType("int");
-
                     b.Property<int>("LabId")
                         .HasColumnType("int");
 
@@ -155,8 +147,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AdminId");
 
                     b.HasIndex("LabId");
 
@@ -218,16 +208,11 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("AdminId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AdminId");
 
                     b.ToTable("Hardwares");
                 });
@@ -262,9 +247,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("AdminId")
-                        .HasColumnType("int");
-
                     b.Property<int>("BuildingId")
                         .HasColumnType("int");
 
@@ -291,8 +273,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AdminId");
 
                     b.HasIndex("BuildingId");
 
@@ -436,15 +416,10 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("AdminId")
-                        .HasColumnType("int");
-
                     b.Property<string>("jsonresponse")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AdminId");
 
                     b.ToTable("Softwares");
                 });
@@ -456,9 +431,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("AdminId")
-                        .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -476,8 +448,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AdminId");
-
                     b.HasIndex("UserId");
 
                     b.ToTable("StudentIssues");
@@ -491,9 +461,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("AdminId")
-                        .HasColumnType("int");
-
                     b.Property<int>("EndTime")
                         .HasColumnType("int");
 
@@ -501,8 +468,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AdminId");
 
                     b.ToTable("Timeslots");
                 });
@@ -541,7 +506,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
                         .IsRequired();
 
                     b.HasOne("Domain.Models.User", "Teacher")
-                        .WithMany("Appiontments")
+                        .WithMany()
                         .HasForeignKey("TeacherId");
 
                     b.Navigation("Lab");
@@ -568,28 +533,13 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("TimeSlote");
                 });
 
-            modelBuilder.Entity("Domain.Models.Building", b =>
-                {
-                    b.HasOne("Domain.Models.User", "Admin")
-                        .WithMany("Buildings")
-                        .HasForeignKey("AdminId");
-
-                    b.Navigation("Admin");
-                });
-
             modelBuilder.Entity("Domain.Models.Device", b =>
                 {
-                    b.HasOne("Domain.Models.User", "Admin")
-                        .WithMany("Devices")
-                        .HasForeignKey("AdminId");
-
                     b.HasOne("Domain.Models.Lab", "Lab")
                         .WithMany("Devices")
                         .HasForeignKey("LabId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.Navigation("Admin");
 
                     b.Navigation("Lab");
                 });
@@ -632,15 +582,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("Software");
                 });
 
-            modelBuilder.Entity("Domain.Models.Hardware", b =>
-                {
-                    b.HasOne("Domain.Models.User", "Admin")
-                        .WithMany("Hardwares")
-                        .HasForeignKey("AdminId");
-
-                    b.Navigation("Admin");
-                });
-
             modelBuilder.Entity("Domain.Models.Image", b =>
                 {
                     b.HasOne("Domain.Models.Lab", "Lab")
@@ -654,10 +595,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
             modelBuilder.Entity("Domain.Models.Lab", b =>
                 {
-                    b.HasOne("Domain.Models.User", "Admin")
-                        .WithMany("Labs")
-                        .HasForeignKey("AdminId");
-
                     b.HasOne("Domain.Models.Building", "Building")
                         .WithMany("labs")
                         .HasForeignKey("BuildingId")
@@ -669,8 +606,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.Navigation("Admin");
 
                     b.Navigation("Building");
 
@@ -699,11 +634,11 @@ namespace Persistence.Data.Migrations.StoreMigrations
             modelBuilder.Entity("Domain.Models.MintorReport", b =>
                 {
                     b.HasOne("Domain.Models.User", "Admin")
-                        .WithMany("AdminMintorReports")
+                        .WithMany()
                         .HasForeignKey("AdminId");
 
                     b.HasOne("Domain.Models.User", "Teatcher")
-                        .WithMany("TeacherMintorReports")
+                        .WithMany()
                         .HasForeignKey("TeatcherId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -759,39 +694,15 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Domain.Models.Software", b =>
-                {
-                    b.HasOne("Domain.Models.User", "Admin")
-                        .WithMany("Softwares")
-                        .HasForeignKey("AdminId");
-
-                    b.Navigation("Admin");
-                });
-
             modelBuilder.Entity("Domain.Models.StudentIssue", b =>
                 {
-                    b.HasOne("Domain.Models.User", "Admin")
-                        .WithMany("AdminStudentIssueSubmissions")
-                        .HasForeignKey("AdminId");
-
                     b.HasOne("Domain.Models.User", "User")
-                        .WithMany("UserStudentIssueSubmissions")
+                        .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Admin");
-
                     b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Domain.Models.TimeSlot", b =>
-                {
-                    b.HasOne("Domain.Models.User", "Admin")
-                        .WithMany("timeSlots")
-                        .HasForeignKey("AdminId");
-
-                    b.Navigation("Admin");
                 });
 
             modelBuilder.Entity("Domain.Models.Appiontment", b =>
@@ -845,31 +756,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
             modelBuilder.Entity("Domain.Models.TimeSlot", b =>
                 {
                     b.Navigation("Appointment_TimeSlotes");
-                });
-
-            modelBuilder.Entity("Domain.Models.User", b =>
-                {
-                    b.Navigation("AdminMintorReports");
-
-                    b.Navigation("AdminStudentIssueSubmissions");
-
-                    b.Navigation("Appiontments");
-
-                    b.Navigation("Buildings");
-
-                    b.Navigation("Devices");
-
-                    b.Navigation("Hardwares");
-
-                    b.Navigation("Labs");
-
-                    b.Navigation("Softwares");
-
-                    b.Navigation("TeacherMintorReports");
-
-                    b.Navigation("UserStudentIssueSubmissions");
-
-                    b.Navigation("timeSlots");
                 });
 #pragma warning restore 612, 618
         }

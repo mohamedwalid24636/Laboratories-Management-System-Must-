@@ -15,14 +15,12 @@ namespace Services
                       Id = dto.Id,
                       StartTime = dto.StartTime,
                       EndTime = dto.EndTime,
-                      AdminId = dto.AdminId
                   },
                   entity => new TimeSlotDto
                   {
                       Id = entity.Id,
                       StartTime = entity.StartTime,
                       EndTime = entity.EndTime,
-                      AdminId = entity.AdminId
                   }
               )
         {

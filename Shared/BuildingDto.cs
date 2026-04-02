@@ -23,7 +23,5 @@ namespace Shared
 
         [MaxLength(500)]
         public string FloorDistribution { get; set; } = string.Empty;
-
-        public int? AdminId { get; set; }
     }
 }

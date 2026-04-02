@@ -9,13 +9,6 @@ namespace Domain.Models
         public DeviceStatus Status { get; set; } = DeviceStatus.Available;
 
 
-
-        // Admin   <Manage>  Devices
-        public int? AdminId { get; set; }    //FK
-        public User? Admin { get; set; }
-
-
-
         // Lab <Has>  Devices 
         public int LabId { get; set; }   //FK
         public Lab Lab { get; set; } = null!;
