@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Shared
+namespace Application.DTOs.Facility
 {
     public class FacilityDto
     {

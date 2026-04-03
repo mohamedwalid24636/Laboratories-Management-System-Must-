@@ -1,4 +1,4 @@
-namespace Shared
+namespace Application.DTOs.Lab
 {
     public class LabUpdateDto : LabCreateDto
     {

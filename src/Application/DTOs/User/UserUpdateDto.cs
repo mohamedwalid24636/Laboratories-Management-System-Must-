@@ -1,4 +1,4 @@
-namespace Shared
+namespace Application.DTOs.User
 {
     public class UserUpdateDto : UserCreateDto
     {

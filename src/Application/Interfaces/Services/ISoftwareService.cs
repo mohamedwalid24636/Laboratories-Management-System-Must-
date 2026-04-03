@@ -1,7 +1,7 @@
+using Application.DTOs.Software;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface ISoftwareService : IGenericService<Software, int, SoftwareDto>
     {

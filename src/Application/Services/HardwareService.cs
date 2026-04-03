@@ -1,9 +1,9 @@
+using Application.DTOs.Hardware;
+using Application.Interfaces.Repositories;
+using Application.Interfaces.Services;
 using Domain.Models;
-using Domain.RepositoriesAbstractions;
-using Services.Abstractions;
-using Shared;
 
-namespace Services
+namespace Application.Services
 {
     public class HardwareService : GenericService<Hardware, int, HardwareDto>, IHardwareService
     {

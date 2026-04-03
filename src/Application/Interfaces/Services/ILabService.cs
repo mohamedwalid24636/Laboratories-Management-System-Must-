@@ -1,6 +1,6 @@
-using Shared;
+using Application.DTOs.Lab;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface ILabService
     {

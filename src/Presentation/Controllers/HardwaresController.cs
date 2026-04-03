@@ -1,8 +1,8 @@
+using Application.DTOs.Hardware;
+using Application.Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
-using Services.Abstractions;
-using Shared;
 
-namespace Presentation.Controllers
+namespace Presentation.APi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]

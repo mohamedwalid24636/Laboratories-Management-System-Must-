@@ -1,8 +1,8 @@
 using Application;
-using Laboratories.Management.System.Middlewares;
 using Persistence;
+using Presentation.APi.Middlewares;
 
-namespace Laboratories.Management.System
+namespace Presentation.APi
 {
     public class Program
     {

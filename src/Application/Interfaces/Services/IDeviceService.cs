@@ -1,7 +1,7 @@
+using Application.DTOs.Device;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface IDeviceService : IGenericService<Device, int, DeviceDto>
     {

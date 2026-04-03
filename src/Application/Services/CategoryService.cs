@@ -1,9 +1,9 @@
+using Application.DTOs.Category;
+using Application.Interfaces.Repositories;
+using Application.Interfaces.Services;
 using Domain.Models;
-using Domain.RepositoriesAbstractions;
-using Services.Abstractions;
-using Shared;
 
-namespace Services
+namespace Application.Services
 {
     public class CategoryService : GenericService<Category, int, CategoryDto>, ICategoryService
     {

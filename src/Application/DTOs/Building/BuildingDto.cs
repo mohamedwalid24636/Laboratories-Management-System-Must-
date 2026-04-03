@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Shared
+namespace Application.DTOs.Building
 {
     public class BuildingDto
     {

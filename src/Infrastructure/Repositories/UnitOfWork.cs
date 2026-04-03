@@ -1,5 +1,5 @@
-﻿using Domain.Models;
-using Domain.RepositoriesAbstractions;
+﻿using Application.Interfaces.Repositories;
+using Domain.Models;
 using Persistence.Data.DbContexts;
 using System;
 using System.Collections.Generic;

@@ -1,9 +1,11 @@
+using Application.DTOs.Device;
+using Application.DTOs.Facility;
+using Application.DTOs.Lab;
+using Application.Interfaces.Repositories;
+using Application.Interfaces.Services;
 using Domain.Models;
-using Domain.RepositoriesAbstractions;
-using Services.Abstractions;
-using Shared;
 
-namespace Services
+namespace Application.Services
 {
     public class LabService(IUnitOfWork unitOfWork, ILabReadRepository labReadRepository) : ILabService
     {

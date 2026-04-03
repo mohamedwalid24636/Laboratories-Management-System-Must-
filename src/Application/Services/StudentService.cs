@@ -1,14 +1,14 @@
-﻿using Domain.Models;
-using Domain.RepositoriesAbstractions;
-using Services.Abstractions;
-using Shared;
+﻿using Application.DTOs.User;
+using Application.Interfaces.Repositories;
+using Application.Interfaces.Services;
+using Domain.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Services
+namespace Application.Services
 {
     public class StudentService : GenericService<User, int, UserDto>, IStudentService
     {

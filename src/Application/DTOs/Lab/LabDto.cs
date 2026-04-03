@@ -1,6 +1,8 @@
+using Application.DTOs.Device;
+using Application.DTOs.Facility;
 using System.ComponentModel.DataAnnotations;
 
-namespace Shared
+namespace Application.DTOs.Lab
 {
     public class LabDto
     {

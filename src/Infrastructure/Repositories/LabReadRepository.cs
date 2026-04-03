@@ -1,5 +1,5 @@
+using Application.Interfaces.Repositories;
 using Domain.Models;
-using Domain.RepositoriesAbstractions;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Data.DbContexts;
 

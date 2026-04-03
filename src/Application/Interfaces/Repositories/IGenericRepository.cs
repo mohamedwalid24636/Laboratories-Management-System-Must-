@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Domain.RepositoriesAbstractions
+namespace Application.Interfaces.Repositories
 {
     public interface IGenericRepository<TEntity,TKey> where TEntity : BaseEntity<TKey>
     {

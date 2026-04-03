@@ -1,7 +1,7 @@
+using Application.DTOs.Category;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface ICategoryService : IGenericService<Category, int, CategoryDto>
     {

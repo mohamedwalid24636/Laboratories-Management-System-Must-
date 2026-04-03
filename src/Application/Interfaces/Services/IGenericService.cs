@@ -1,4 +1,4 @@
-﻿namespace Services.Abstractions
+﻿namespace Application.Interfaces.Services
 {
     public interface IGenericService<TEntity, TKey, TDto>
     {

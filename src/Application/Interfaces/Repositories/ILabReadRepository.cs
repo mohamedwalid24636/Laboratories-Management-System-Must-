@@ -1,6 +1,6 @@
 using Domain.Models;
 
-namespace Domain.RepositoriesAbstractions
+namespace Application.Interfaces.Repositories
 {
     public interface ILabReadRepository
     {

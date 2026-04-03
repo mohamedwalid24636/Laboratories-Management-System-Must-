@@ -1,7 +1,7 @@
+using Application.DTOs.Report;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface IReportService : IGenericService<Report, int, ReportDto>
     {

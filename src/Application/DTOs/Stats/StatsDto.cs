@@ -1,4 +1,4 @@
-namespace Shared
+namespace Application.DTOs.Stats
 {
     public class StatsDto
     {

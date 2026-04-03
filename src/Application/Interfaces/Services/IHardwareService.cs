@@ -1,7 +1,7 @@
+using Application.DTOs.Hardware;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface IHardwareService : IGenericService<Hardware, int, HardwareDto>
     {

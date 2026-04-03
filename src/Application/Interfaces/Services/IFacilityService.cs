@@ -1,7 +1,7 @@
+using Application.DTOs.Facility;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface IFacilityService : IGenericService<Facility, int, FacilityDto>
     {

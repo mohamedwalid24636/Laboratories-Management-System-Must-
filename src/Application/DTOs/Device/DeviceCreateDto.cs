@@ -1,7 +1,7 @@
-using System.ComponentModel.DataAnnotations;
 using Domain.Enums;
+using System.ComponentModel.DataAnnotations;
 
-namespace Shared
+namespace Application.DTOs.Device
 {
     public class DeviceCreateDto
     {

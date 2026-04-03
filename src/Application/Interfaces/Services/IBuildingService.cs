@@ -1,7 +1,7 @@
+using Application.DTOs.Building;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface IBuildingService : IGenericService<Building, int, BuildingDto>
     {

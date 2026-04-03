@@ -1,7 +1,7 @@
+using Application.DTOs.TimeSlot;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface ITimeSlotService : IGenericService<TimeSlot, int, TimeSlotDto>
     {

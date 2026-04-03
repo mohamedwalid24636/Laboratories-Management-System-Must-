@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Domain.Enums;
 
-namespace Shared
+namespace Application.DTOs.Lab
 {
     public class LabCreateDto
     {

@@ -1,9 +1,9 @@
+using Application.DTOs.Image;
+using Application.Interfaces.Repositories;
+using Application.Interfaces.Services;
 using Domain.Models;
-using Domain.RepositoriesAbstractions;
-using Services.Abstractions;
-using Shared;
 
-namespace Services
+namespace Application.Services
 {
     public class ImageService : GenericService<Image, int, ImageDto>, IImageService
     {

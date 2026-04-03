@@ -1,7 +1,7 @@
+using Application.DTOs.StudentIssue;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface IStudentIssueService : IGenericService<StudentIssue, int, StudentIssueDto>
     {

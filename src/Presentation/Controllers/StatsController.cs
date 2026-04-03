@@ -1,10 +1,10 @@
+using Application.DTOs.Stats;
 using Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Data.DbContexts;
-using Shared;
 
-namespace Presentation.Controllers
+namespace Presentation.APi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]

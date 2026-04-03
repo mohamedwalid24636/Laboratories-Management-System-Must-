@@ -1,7 +1,7 @@
+using Application.DTOs.Appointment;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface IAppointmentService : IGenericService<Appointment, int, AppointmentDto>
     {

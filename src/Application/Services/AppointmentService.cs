@@ -1,9 +1,9 @@
+using Application.DTOs.Appointment;
+using Application.Interfaces.Repositories;
+using Application.Interfaces.Services;
 using Domain.Models;
-using Domain.RepositoriesAbstractions;
-using Services.Abstractions;
-using Shared;
 
-namespace Services
+namespace Application.Services
 {
     public class AppointmentService : GenericService<Appointment, int, AppointmentDto>, IAppointmentService
     {

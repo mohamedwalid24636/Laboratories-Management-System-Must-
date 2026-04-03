@@ -1,8 +1,8 @@
-﻿using Domain.Models;
-using Domain.RepositoriesAbstractions;
-using Services.Abstractions;
+﻿using Application.Interfaces.Repositories;
+using Application.Interfaces.Services;
+using Domain.Models;
 
-namespace Services
+namespace Application.Services
 {
     public class GenericService<TEntity, TKey, TDto>
         : IGenericService<TEntity, TKey, TDto>

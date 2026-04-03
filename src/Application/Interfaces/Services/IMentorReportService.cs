@@ -1,7 +1,7 @@
+using Application.DTOs.MentorReport;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface IMentorReportService : IGenericService<MentorReport, int, MentorReportDto>
     {

@@ -1,9 +1,9 @@
+using Application.DTOs.StudentIssue;
+using Application.Interfaces.Repositories;
+using Application.Interfaces.Services;
 using Domain.Models;
-using Domain.RepositoriesAbstractions;
-using Services.Abstractions;
-using Shared;
 
-namespace Services
+namespace Application.Services
 {
     public class StudentIssueService : GenericService<StudentIssue, int, StudentIssueDto>, IStudentIssueService
     {

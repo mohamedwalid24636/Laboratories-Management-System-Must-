@@ -1,7 +1,7 @@
+using Application.DTOs.Request;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface IRequestService : IGenericService<Request, int, RequestDto>
     {

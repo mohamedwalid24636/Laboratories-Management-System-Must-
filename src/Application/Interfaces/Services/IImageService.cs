@@ -1,7 +1,7 @@
+using Application.DTOs.Image;
 using Domain.Models;
-using Shared;
 
-namespace Services.Abstractions
+namespace Application.Interfaces.Services
 {
     public interface IImageService : IGenericService<Image, int, ImageDto>
     {

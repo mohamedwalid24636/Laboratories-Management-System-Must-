@@ -1,7 +1,7 @@
 using Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 
-namespace Shared
+namespace Application.DTOs.Report
 {
     public class ReportDto
     {
