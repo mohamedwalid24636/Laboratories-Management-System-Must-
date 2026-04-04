@@ -22,7 +22,6 @@ namespace Application
             services.AddScoped<IImageService, ImageService>();
             services.AddScoped<ITimeSlotService, TimeSlotService>();
             services.AddScoped<IAppointmentService, AppointmentService>();
-            services.AddScoped<IMentorReportService, MentorReportService>();
 
             return services;
         }

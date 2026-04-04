@@ -296,44 +296,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.ToTable("Labs_Facilities");
                 });
 
-            modelBuilder.Entity("Domain.Models.MentorReport", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("AdminId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("RequiredHardWare")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("RequiredSoftWare")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("State")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("TeatcherId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AdminId");
-
-                    b.HasIndex("TeatcherId");
-
-                    b.ToTable("MentorReports");
-                });
-
             modelBuilder.Entity("Domain.Models.Report", b =>
                 {
                     b.Property<int>("Id")
@@ -630,23 +592,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("Facility");
 
                     b.Navigation("Lab");
-                });
-
-            modelBuilder.Entity("Domain.Models.MentorReport", b =>
-                {
-                    b.HasOne("Domain.Models.User", "Admin")
-                        .WithMany()
-                        .HasForeignKey("AdminId");
-
-                    b.HasOne("Domain.Models.User", "Teatcher")
-                        .WithMany()
-                        .HasForeignKey("TeatcherId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Admin");
-
-                    b.Navigation("Teatcher");
                 });
 
             modelBuilder.Entity("Domain.Models.Report", b =>

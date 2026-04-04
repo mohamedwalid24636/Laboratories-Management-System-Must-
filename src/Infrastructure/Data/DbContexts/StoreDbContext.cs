@@ -20,7 +20,6 @@ namespace Persistence.Data.DbContexts
         public DbSet<Image> Images { get; set; }
         public DbSet<Lab> Labs { get; set; }
         public DbSet<LabFacility> Labs_Facilities { get; set; }
-        public DbSet<MentorReport> MentorReports { get; set; }
         public DbSet<Software> Softwares { get; set; }
         public DbSet<StudentIssue> StudentIssues { get; set; }
         public DbSet<TimeSlot> Timeslots { get; set; }
