@@ -25,6 +25,13 @@ namespace Persistence.Repositories
                 .AsNoTracking()
                 .AsSplitQuery()
                 .Include(lab => lab.Devices)
+                    .ThenInclude(device => device.DeviceSoftwares)
+                        .ThenInclude(deviceSoftware => deviceSoftware.Software)
+                .Include(lab => lab.Devices)
+                    .ThenInclude(device => device.DeviceHardwares)
+                        .ThenInclude(deviceHardware => deviceHardware.Hardware)
+                .Include(lab => lab.Building)
+                .Include(lab => lab.Category)
                 .Include(lab => lab.Images)
                 .Include(lab => lab.LabFacilities)
                     .ThenInclude(labFacility => labFacility.Facility);

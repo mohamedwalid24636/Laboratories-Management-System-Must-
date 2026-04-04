@@ -23,8 +23,12 @@ namespace Application.DTOs.Lab
         [Range(1, int.MaxValue)]
         public int BuildingId { get; set; }
 
+        public string BuildingName { get; set; } = string.Empty;
+
         [Range(1, int.MaxValue)]
         public int CategoryId { get; set; }
+
+        public string CategoryName { get; set; } = string.Empty;
 
         public ICollection<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
 

@@ -9,6 +9,9 @@ namespace Application.DTOs.Device
         [MaxLength(200)]
         public string Name { get; set; } = string.Empty;
 
+        [MaxLength(1000)]
+        public string Note { get; set; } = string.Empty;
+
         [Required]
         public DeviceStatus Status { get; set; } = DeviceStatus.Available;
 

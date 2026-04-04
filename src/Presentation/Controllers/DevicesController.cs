@@ -32,6 +32,7 @@ namespace Presentation.APi.Controllers
             var dto = new DeviceDto
             {
                 Name = createDto.Name,
+                Note = createDto.Note,
                 Status = createDto.Status,
                 LabId = createDto.LabId
             };
@@ -51,6 +52,7 @@ namespace Presentation.APi.Controllers
             {
                 Id = id,
                 Name = updateDto.Name,
+                Note = updateDto.Note,
                 Status = updateDto.Status,
                 LabId = updateDto.LabId
             };

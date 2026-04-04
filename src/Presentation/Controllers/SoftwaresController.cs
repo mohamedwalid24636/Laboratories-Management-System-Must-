@@ -29,7 +29,7 @@ namespace Presentation.APi.Controllers
         {
             var dto = new SoftwareDto
             {
-                JsonResponse = createDto.JsonResponse
+                Name = createDto.Name
             };
 
             var result = await softwareService.AddAsync(dto, cancellationToken);
@@ -44,7 +44,7 @@ namespace Presentation.APi.Controllers
             var dto = new SoftwareDto
             {
                 Id = id,
-                JsonResponse = updateDto.JsonResponse
+                Name = updateDto.Name
             };
 
             var existing = await softwareService.GetByIdAsync(id, cancellationToken);

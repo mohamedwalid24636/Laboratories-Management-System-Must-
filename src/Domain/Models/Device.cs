@@ -6,6 +6,7 @@ namespace Domain.Models
     public class Device : BaseEntity<int>
     {
         public string Name { get; set; } = string.Empty;
+        public string Note { get; set; } = string.Empty;
         public DeviceStatus Status { get; set; } = DeviceStatus.Available;
 
 

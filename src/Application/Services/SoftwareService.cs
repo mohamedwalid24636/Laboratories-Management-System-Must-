@@ -13,12 +13,12 @@ namespace Application.Services
                   dto => new Software
                   {
                       Id = dto.Id,
-                      jsonresponse = dto.JsonResponse,
+                      Name = dto.Name,
                   },
                   entity => new SoftwareDto
                   {
                       Id = entity.Id,
-                      JsonResponse = entity.jsonresponse,
+                      Name = entity.Name,
                   }
               )
         {

@@ -29,7 +29,9 @@ namespace Presentation.APi.Controllers
         {
             var dto = new HardwareDto
             {
-                Name = createDto.Name
+                Name = createDto.Name,
+                Count = createDto.Count,
+                Status = createDto.Status
             };
 
             var result = await hardwareService.AddAsync(dto, cancellationToken);
@@ -44,7 +46,9 @@ namespace Presentation.APi.Controllers
             var dto = new HardwareDto
             {
                 Id = id,
-                Name = updateDto.Name
+                Name = updateDto.Name,
+                Count = updateDto.Count,
+                Status = updateDto.Status
             };
 
             var existing = await hardwareService.GetByIdAsync(id, cancellationToken);

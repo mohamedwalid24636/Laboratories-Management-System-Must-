@@ -28,6 +28,8 @@ namespace Application.DTOs.Lab
         public ICollection<string> ImageUrls { get; set; } = new List<string>();
 
         public ICollection<int> FacilityIds { get; set; } = new List<int>();
+
+        public ICollection<LabFacilityInputDto> Facilities { get; set; } = new List<LabFacilityInputDto>();
     }
 
     public class LabDeviceInputDto
@@ -36,7 +38,45 @@ namespace Application.DTOs.Lab
         [MaxLength(200)]
         public string Name { get; set; } = string.Empty;
 
+        [MaxLength(1000)]
+        public string Note { get; set; } = string.Empty;
+
         [Required]
         public DeviceStatus Status { get; set; } = DeviceStatus.Available;
+
+        public ICollection<int> SoftwareIds { get; set; } = new List<int>();
+
+        public ICollection<LabSoftwareInputDto> Softwares { get; set; } = new List<LabSoftwareInputDto>();
+
+        public ICollection<int> HardwareIds { get; set; } = new List<int>();
+
+        public ICollection<LabHardwareInputDto> Hardwares { get; set; } = new List<LabHardwareInputDto>();
+    }
+
+    public class LabSoftwareInputDto
+    {
+        [Required]
+        [MaxLength(200)]
+        public string Name { get; set; } = string.Empty;
+    }
+
+    public class LabHardwareInputDto
+    {
+        [Required]
+        [MaxLength(200)]
+        public string Name { get; set; } = string.Empty;
+
+        [Range(1, int.MaxValue)]
+        public int Count { get; set; }
+
+        [Required]
+        public HardwareStatus Status { get; set; } = HardwareStatus.Available;
+    }
+
+    public class LabFacilityInputDto
+    {
+        [Required]
+        [MaxLength(200)]
+        public string Name { get; set; } = string.Empty;
     }
 }

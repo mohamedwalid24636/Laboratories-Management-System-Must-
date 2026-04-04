@@ -14,6 +14,7 @@ namespace Application.Services
                   {
                       Id = dto.Id,
                       Name = dto.Name,
+                      Note = dto.Note,
                       Status = dto.Status,
                       LabId = dto.LabId
                   },
@@ -21,6 +22,7 @@ namespace Application.Services
                   {
                       Id = entity.Id,
                       Name = entity.Name,
+                      Note = entity.Note,
                       Status = entity.Status,
                       LabId = entity.LabId
                   }

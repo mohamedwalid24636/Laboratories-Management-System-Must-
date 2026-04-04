@@ -1,6 +1,8 @@
 using Application.DTOs.Device;
 using Application.DTOs.Facility;
+using Application.DTOs.Hardware;
 using Application.DTOs.Lab;
+using Application.DTOs.Software;
 using Application.Interfaces.Repositories;
 using Application.Interfaces.Services;
 using Domain.Models;
@@ -68,7 +70,8 @@ namespace Application.Services
                 categoryId: dto.CategoryId,
                 devices: dto.Devices,
                 imageUrls: dto.ImageUrls,
-                facilityIds: dto.FacilityIds);
+                facilityIds: dto.FacilityIds,
+                facilities: dto.Facilities);
         }
 
         private static Lab MapToEntity(LabUpdateDto dto, int id)
@@ -83,7 +86,8 @@ namespace Application.Services
                 categoryId: dto.CategoryId,
                 devices: dto.Devices,
                 imageUrls: dto.ImageUrls,
-                facilityIds: dto.FacilityIds);
+                facilityIds: dto.FacilityIds,
+                facilities: dto.Facilities);
         }
 
         private static Lab MapToEntityInternal(
@@ -96,7 +100,8 @@ namespace Application.Services
             int categoryId,
             ICollection<LabDeviceInputDto> devices,
             ICollection<string> imageUrls,
-            ICollection<int> facilityIds)
+            ICollection<int> facilityIds,
+            ICollection<LabFacilityInputDto> facilities)
         {
             var lab = new Lab
             {
@@ -113,6 +118,43 @@ namespace Application.Services
                 .Select(device => new Device
                 {
                     Name = device.Name,
+                    Note = device.Note,
+                    DeviceSoftwares = [
+                        ..device.SoftwareIds
+                            .Distinct()
+                            .Select(softwareId => new DeviceSoftware
+                            {
+                                SoftwareId = softwareId
+                            }),
+                        ..device.Softwares
+                            .Where(software => !string.IsNullOrWhiteSpace(software.Name))
+                            .Select(software => new DeviceSoftware
+                            {
+                                Software = new Software
+                                {
+                                    Name = software.Name
+                                }
+                            })
+                    ],
+                    DeviceHardwares = [
+                        ..device.HardwareIds
+                            .Distinct()
+                            .Select(hardwareId => new DeviceHardware
+                            {
+                                HardwareId = hardwareId
+                            }),
+                        ..device.Hardwares
+                            .Where(hardware => !string.IsNullOrWhiteSpace(hardware.Name))
+                            .Select(hardware => new DeviceHardware
+                            {
+                                Hardware = new Hardware
+                                {
+                                    Name = hardware.Name,
+                                    Count = hardware.Count,
+                                    Status = hardware.Status
+                                }
+                            })
+                    ],
                     Status = device.Status
                 })
                 .ToList();
@@ -124,12 +166,23 @@ namespace Application.Services
                 })
                 .ToList();
 
-            lab.LabFacilities = facilityIds
-                .Select(facilityId => new LabFacility
-                {
-                    FacilityId = facilityId
-                })
-                .ToList();
+            lab.LabFacilities = [
+                ..facilityIds
+                    .Distinct()
+                    .Select(facilityId => new LabFacility
+                    {
+                        FacilityId = facilityId
+                    }),
+                ..facilities
+                    .Where(facility => !string.IsNullOrWhiteSpace(facility.Name))
+                    .Select(facility => new LabFacility
+                    {
+                        Facility = new Facility
+                        {
+                            Name = facility.Name
+                        }
+                    })
+            ];
 
             return lab;
         }
@@ -144,14 +197,33 @@ namespace Application.Services
                 Floor = entity.Floor,
                 Capacity = entity.Capacity,
                 BuildingId = entity.BuildingId,
+                BuildingName = entity.Building.Name,
                 CategoryId = entity.CategoryId,
+                CategoryName = entity.Category.Name,
                 Devices = entity.Devices
                     .Select(device => new DeviceDto
                     {
                         Id = device.Id,
                         Name = device.Name,
+                        Note = device.Note,
                         Status = device.Status,
-                        LabId = device.LabId
+                        LabId = device.LabId,
+                        Softwares = device.DeviceSoftwares
+                            .Select(deviceSoftware => new SoftwareDto
+                            {
+                                Id = deviceSoftware.SoftwareId,
+                                Name = deviceSoftware.Software.Name
+                            })
+                            .ToList(),
+                        Hardwares = device.DeviceHardwares
+                            .Select(deviceHardware => new HardwareDto
+                            {
+                                Id = deviceHardware.HardwareId,
+                                Name = deviceHardware.Hardware.Name,
+                                Count = deviceHardware.Hardware.Count,
+                                Status = deviceHardware.Hardware.Status
+                            })
+                            .ToList()
                     })
                     .ToList(),
                 Facilities = entity.LabFacilities

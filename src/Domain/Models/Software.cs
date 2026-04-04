@@ -9,7 +9,7 @@ namespace Domain.Models
 {
     public class Software : BaseEntity<int>
     {
-        public string? jsonresponse { get; set; }
+        public string Name { get; set; } = string.Empty;
 
 
         // Software - Device Software 

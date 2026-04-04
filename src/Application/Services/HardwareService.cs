@@ -14,11 +14,15 @@ namespace Application.Services
                   {
                       Id = dto.Id,
                       Name = dto.Name,
+                      Count = dto.Count,
+                      Status = dto.Status,
                   },
                   entity => new HardwareDto
                   {
                       Id = entity.Id,
                       Name = entity.Name,
+                      Count = entity.Count,
+                      Status = entity.Status,
                   }
               )
         {
