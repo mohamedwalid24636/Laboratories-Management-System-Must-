@@ -11,6 +11,12 @@ namespace Application.DTOs.Request
         [MaxLength(1000)]
         public string Description { get; set; } = string.Empty;
 
+        [MaxLength(1000)]
+        public string HardwareNeeded { get; set; } = string.Empty;
+
+        [MaxLength(1000)]
+        public string SoftwareNeeded { get; set; } = string.Empty;
+
         public RequestStatus Status { get; set; } = RequestStatus.Pending;
         public DateTime Date { get; set; } = DateTime.Now;
 

@@ -14,6 +14,8 @@ namespace Application.Services
                   {
                       Id = dto.Id,
                       Description = dto.Description,
+                      HardwareNeeded = dto.HardwareNeeded,
+                      SoftwareNeeded = dto.SoftwareNeeded,
                       Status = dto.Status,
                       Date = dto.Date,
                       UserId = dto.UserId,
@@ -23,6 +25,8 @@ namespace Application.Services
                   {
                       Id = entity.Id,
                       Description = entity.Description,
+                      HardwareNeeded = entity.HardwareNeeded,
+                      SoftwareNeeded = entity.SoftwareNeeded,
                       Status = entity.Status,
                       Date = entity.Date,
                       UserId = entity.UserId,

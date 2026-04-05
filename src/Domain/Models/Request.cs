@@ -5,6 +5,8 @@ namespace Domain.Models
     public class Request : BaseEntity<int>
     {
         public string Description { get; set; } = string.Empty;
+        public string HardwareNeeded { get; set; } = string.Empty;
+        public string SoftwareNeeded { get; set; } = string.Empty;
         public RequestStatus Status { get; set; } = RequestStatus.Pending;
         public DateTime Date { get; set; } = DateTime.Now;
         // User <Make> Requests

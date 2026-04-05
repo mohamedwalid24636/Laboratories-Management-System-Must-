@@ -30,6 +30,8 @@ namespace Presentation.APi.Controllers
             var dto = new RequestDto
             {
                 Description = createDto.Description,
+                HardwareNeeded = createDto.HardwareNeeded,
+                SoftwareNeeded = createDto.SoftwareNeeded,
                 Status = createDto.Status,
                 Date = createDto.Date,
                 UserId = createDto.UserId,
@@ -49,6 +51,8 @@ namespace Presentation.APi.Controllers
             {
                 Id = id,
                 Description = updateDto.Description,
+                HardwareNeeded = updateDto.HardwareNeeded,
+                SoftwareNeeded = updateDto.SoftwareNeeded,
                 Status = updateDto.Status,
                 Date = updateDto.Date,
                 UserId = updateDto.UserId,
