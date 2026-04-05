@@ -16,6 +16,9 @@ namespace Presentation.APi.Controllers
             var totalBuildings = await dbContext.Buildings.CountAsync(cancellationToken);
             var totalLabs = await dbContext.Labs.CountAsync(cancellationToken);
             var totalCapacity = await dbContext.Labs.SumAsync(l => (int?)l.Capacity, cancellationToken);
+            var availableDevices = await dbContext.Devices
+                .CountAsync(d => d.Status == DeviceStatus.Available, cancellationToken);
+            var totalSoftwares = await dbContext.Softwares.CountAsync(cancellationToken);
 
             var pendingRequests = await dbContext.Requests
                 .CountAsync(r => r.Status == RequestStatus.Pending, cancellationToken);
@@ -37,6 +40,8 @@ namespace Presentation.APi.Controllers
                 TotalBuildings = totalBuildings,
                 TotalLabs = totalLabs,
                 TotalCapacity = totalCapacity ?? 0,
+                AvailableDevices = availableDevices,
+                TotalSoftwares = totalSoftwares,
                 ActiveRequests = activeRequests,
                 PendingRequests = pendingRequests,
                 OpenReports = openReports,
