@@ -15,6 +15,15 @@ namespace Presentation.APi
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddProblemDetails();
+            builder.Services.AddCors(options =>
+            {
+                options.AddDefaultPolicy(policy =>
+                {
+                    policy.AllowAnyOrigin()
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
+                });
+            });
 
             builder.Services.AddSwaggerGen(c =>
             {
@@ -34,16 +43,17 @@ namespace Presentation.APi
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
+            //if (app.Environment.IsDevelopment())
+            //{
+            app.UseSwagger();
+            app.UseSwaggerUI(c =>
             {
-                app.UseSwagger();
-                app.UseSwaggerUI(c =>
-                {
-                    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Laboratories Management API v1");
-                });
-            }
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Laboratories Management API v1");
+            });
+            //}
 
             app.UseMiddleware<GlobalExceptionMiddleware>();
+            app.UseCors();
             if (!app.Environment.IsDevelopment())
             {
                 app.UseHttpsRedirection();
