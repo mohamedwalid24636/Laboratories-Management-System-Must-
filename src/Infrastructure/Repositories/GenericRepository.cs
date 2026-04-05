@@ -1,11 +1,11 @@
 ﻿using Application.Interfaces.Repositories;
 using Domain.Models;
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Data.DbContexts;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Persistence.Repositories
@@ -18,6 +18,10 @@ namespace Persistence.Repositories
             public async Task<IEnumerable<TEntity>> GetAllAsync() => await _DbContext.Set<TEntity>().ToListAsync();
 
             public async Task<TEntity?> GetByIdAsync(TKey id) => await _DbContext.Set<TEntity>().FindAsync(id);
+            
+            public async Task<TEntity?> FirstOrDefaultAsync(Expression<Func<TEntity, bool>> predicate) => await _DbContext.Set<TEntity>().FirstOrDefaultAsync(predicate);
+            
+            public async Task<IEnumerable<TEntity>> FindAsync(Expression<Func<TEntity, bool>> predicate) => await _DbContext.Set<TEntity>().Where(predicate).ToListAsync();
 
             public void Update(TEntity entity) => _DbContext.Set<TEntity>().Update(entity);
 

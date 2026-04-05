@@ -23,6 +23,11 @@ namespace Application
             services.AddScoped<ITimeSlotService, TimeSlotService>();
             services.AddScoped<IAppointmentService, AppointmentService>();
 
+            // Auth & Infrastructure Services
+            services.AddScoped<ITokenProvider, TokenProvider>();
+            services.AddScoped<IEmailService, EmailService>();
+            services.AddScoped<IAuthService, AuthService>();
+
             return services;
         }
     }

@@ -2,23 +2,46 @@
 using Application.Interfaces.Repositories;
 using Application.Interfaces.Services;
 using Domain.Models;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Application.Services
 {
-    public class StudentService : GenericService<User, int, UserDto>, IStudentService
+    public class StudentService : IStudentService
     {
-        public StudentService(IUnitOfWork unitOfWork)
-            : base(
-                  unitOfWork,
-                  dto => new User { Id = dto.Id, Name = dto.Name, Email = dto.Email, Role = dto.Role },
-                  entity => new UserDto { Id = entity.Id, Name = entity.Name, Email = entity.Email, Role = entity.Role }
-              )
+        private readonly IUserRepository _userRepository;
+
+        public StudentService(IUserRepository userRepository)
         {
+            _userRepository = userRepository;
+        }
+
+        public async Task AddStudentAsync(UserCreateDto createStudentDto)
+        {
+            var student = new User 
+            { 
+                Email = createStudentDto.Email, 
+                Name = createStudentDto.Name, 
+                Role = Domain.Enums.UserRole.Student, 
+                PasswordHash = "", 
+                IsEmailVerified = false 
+            };
+            
+            await _userRepository.AddAsync(student);
+            await _userRepository.SaveChangesAsync();
+        }
+
+        public async Task<IEnumerable<UserDto>> GetAllStudentsAsync()
+        {
+            var students = await _userRepository.GetUsersByRoleAsync(Domain.Enums.UserRole.Student);
+            return students.Select(s => new UserDto 
+            { 
+                Id = s.Id, 
+                Email = s.Email, 
+                Name = s.Name, 
+                Role = s.Role.ToString() 
+            });
         }
     }
 }

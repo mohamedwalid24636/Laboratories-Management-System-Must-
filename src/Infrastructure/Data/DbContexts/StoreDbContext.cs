@@ -28,6 +28,7 @@ namespace Persistence.Data.DbContexts
         public DbSet<Facility> Facilities { get; set; }
         public DbSet<Report> Reports { get; set; }
         public DbSet<Request> Requests { get; set; }
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
