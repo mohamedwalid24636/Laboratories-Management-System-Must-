@@ -2,7 +2,7 @@
 {
     public class StudentIssue : BaseEntity<int>
     {
-        public string IssueType { get; set; } = string.Empty;
+        public IssueType? IssueType;
         public string Describtion { get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; }
 

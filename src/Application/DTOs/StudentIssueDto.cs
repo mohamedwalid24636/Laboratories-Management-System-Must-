@@ -1,3 +1,4 @@
+using Domain.Models;
 using System.ComponentModel.DataAnnotations;
 
 namespace Shared
@@ -8,7 +9,7 @@ namespace Shared
 
         [Required]
         [MaxLength(200)]
-        public string IssueType { get; set; } = string.Empty;
+        public IssueType? IssueType { get; set; } 
 
         [Required]
         [MaxLength(1000)]

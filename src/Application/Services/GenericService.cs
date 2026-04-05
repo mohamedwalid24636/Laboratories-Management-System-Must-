@@ -46,7 +46,9 @@ namespace Services
             return result > 0;
         }
 
-        public async Task<IEnumerable<TDto>> GetAllAsync(CancellationToken cancellationToken = default)
+
+
+        public async Task<IEnumerable<TDto>> GetAllAsync( CancellationToken cancellationToken = default)
         {
             var repo = _unitOfWork.GetRepository<TEntity, TKey>();
             var entities = await repo.GetAllAsync();
@@ -69,6 +71,19 @@ namespace Services
 
             repo.Update(entity);
             return await _unitOfWork.SaveChangesAsync();
+        }
+
+
+
+
+        /* With Specification */
+
+        public async Task<IEnumerable<TDto>> GetAllAsync(ISpecifications<TEntity, TKey> Spec, CancellationToken cancellationToken = default)
+        {
+            var repo = _unitOfWork.GetRepository<TEntity, TKey>();
+            var entities = await repo.GetAllAsync(Spec);
+
+            return entities.Select(e => _mapToDto(e));
         }
     }
 }

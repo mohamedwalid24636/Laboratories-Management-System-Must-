@@ -9,10 +9,10 @@ namespace Presentation.Controllers
     public class StudentIssuesController(IStudentIssueService studentIssueService) : ControllerBase
     {
         [HttpGet]
-        public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+        public async Task<ActionResult<PaginatedResult<StudentIssueDto>>> GetAll(CancellationToken cancellationToken)
         {
-            var issues = await studentIssueService.GetAllAsync(cancellationToken);
-            return Ok(issues);
+            var issues = await studentIssueService.GetStudentsAsync(cancellationToken);
+            return issues ;
         }
 
         [HttpGet("{id:int}")]

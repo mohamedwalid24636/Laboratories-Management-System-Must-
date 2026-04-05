@@ -1,3 +1,5 @@
+using Application.Services.Specifications;
+using Application.Shared;
 using Domain.Models;
 using Domain.RepositoriesAbstractions;
 using Services.Abstractions;
@@ -29,5 +31,25 @@ namespace Services
               )
         {
         }
+
+        public async Task<PaginatedResult<StudentIssueDto>> GetStudentsAsync(IssueQueryParams queryParams , CancellationToken cancellationToken = default)
+        {
+            var spec = new StudentIssueSpecification(queryParams);
+            var Data = await GetAllAsync(spec, cancellationToken);
+            var DataCount = Data.Count();
+
+
+            var CountSpec = new StudentIssueCountSpecification(queryParams);
+            var TotalData = await GetAllAsync(spec, cancellationToken);
+            var TotalDataCount = TotalData.Count();
+
+            return new PaginatedResult<StudentIssueDto>(DataCount, queryParams.PageNumber, TotalDataCount, Data);
+        }
+
+
     }
+
+
+
 }
+
