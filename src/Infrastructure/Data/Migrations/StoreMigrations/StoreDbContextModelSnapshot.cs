@@ -522,7 +522,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.HasOne("Domain.Models.Appointment", "Appointment")
                         .WithMany("AppointmentTimeSlots")
                         .HasForeignKey("AppointmentId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Domain.Models.TimeSlot", "TimeSlot")
@@ -552,7 +552,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.HasOne("Domain.Models.Device", "Device")
                         .WithMany("DeviceHardwares")
                         .HasForeignKey("DeviceId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Domain.Models.Hardware", "Hardware")
@@ -571,7 +571,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.HasOne("Domain.Models.Device", "Device")
                         .WithMany("DeviceSoftwares")
                         .HasForeignKey("DeviceId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Domain.Models.Software", "Software")
@@ -626,7 +626,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.HasOne("Domain.Models.Lab", "Lab")
                         .WithMany("LabFacilities")
                         .HasForeignKey("LabId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Facility");

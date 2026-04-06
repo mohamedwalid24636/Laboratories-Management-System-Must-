@@ -19,6 +19,22 @@ namespace Persistence.Repositories
                 .FirstOrDefaultAsync(lab => lab.Id == id, cancellationToken);
         }
 
+        public async Task<Lab?> GetByIdForDeleteAsync(int id, CancellationToken cancellationToken = default)
+        {
+            return await dbContext.Labs
+                .AsSplitQuery()
+                .Include(lab => lab.Devices)
+                    .ThenInclude(device => device.DeviceSoftwares)
+                .Include(lab => lab.Devices)
+                    .ThenInclude(device => device.DeviceHardwares)
+                .Include(lab => lab.Images)
+                .Include(lab => lab.LabFacilities)
+                .Include(lab => lab.Appointments)
+                    .ThenInclude(appointment => appointment.AppointmentTimeSlots)
+                .Include(lab => lab.Requests)
+                .FirstOrDefaultAsync(lab => lab.Id == id, cancellationToken);
+        }
+
         public async Task<IEnumerable<Lab>> GetByCategoryIdAsync(int categoryId, CancellationToken cancellationToken = default)
         {
             return await CreateQuery()

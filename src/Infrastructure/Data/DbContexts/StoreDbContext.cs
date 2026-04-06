@@ -41,7 +41,7 @@ namespace Persistence.Data.DbContexts
                 .HasOne(x => x.Device)
                 .WithMany(x => x.DeviceHardwares)
                 .HasForeignKey(x => x.DeviceId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<DeviceHardware>()
                 .HasOne(x => x.Hardware)
@@ -56,7 +56,7 @@ namespace Persistence.Data.DbContexts
                 .HasOne(x => x.Device)
                 .WithMany(x => x.DeviceSoftwares)
                 .HasForeignKey(x => x.DeviceId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<DeviceSoftware>()
                 .HasOne(x => x.Software)
@@ -71,7 +71,7 @@ namespace Persistence.Data.DbContexts
                 .HasOne(x => x.Appointment)
                 .WithMany(x => x.AppointmentTimeSlots)
                 .HasForeignKey(x => x.AppointmentId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<AppointmentTimeSlot>()
                 .HasOne(x => x.TimeSlot)
@@ -86,7 +86,7 @@ namespace Persistence.Data.DbContexts
                 .HasOne(x => x.Lab)
                 .WithMany(x => x.LabFacilities)
                 .HasForeignKey(x => x.LabId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<LabFacility>()
                 .HasOne(x => x.Facility)

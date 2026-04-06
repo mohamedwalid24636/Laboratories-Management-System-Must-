@@ -60,13 +60,30 @@ namespace Application.Services
 
         public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
         {
-            var repository = unitOfWork.GetRepository<Lab, int>();
-            var entity = await repository.GetByIdAsync(id);
+            var labRepository = unitOfWork.GetRepository<Lab, int>();
+            var appointmentRepository = unitOfWork.GetRepository<Appointment, int>();
+            var deviceRepository = unitOfWork.GetRepository<Device, int>();
+            var requestRepository = unitOfWork.GetRepository<Request, int>();
+            var reportRepository = unitOfWork.GetRepository<Report, int>();
+            var entity = await labReadRepository.GetByIdForDeleteAsync(id, cancellationToken);
 
             if (entity is null)
                 return false;
 
-            repository.Delete(entity);
+            foreach (var appointment in entity.Appointments)
+                appointmentRepository.Delete(appointment);
+
+            foreach (var request in entity.Requests)
+                requestRepository.Delete(request);
+
+            foreach (var device in entity.Devices)
+                deviceRepository.Delete(device);
+
+            var reports = await reportRepository.FindAsync(report => report.LabId == id);
+            foreach (var report in reports)
+                reportRepository.Delete(report);
+
+            labRepository.Delete(entity);
             return await unitOfWork.SaveChangesAsync() > 0;
         }
 
