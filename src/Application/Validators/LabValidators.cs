@@ -1,0 +1,113 @@
+using Application.DTOs.Lab;
+using FluentValidation;
+
+namespace Application.Validators
+{
+    public class LabCreateDtoValidator : AbstractValidator<LabCreateDto>
+    {
+        public LabCreateDtoValidator()
+        {
+            RuleFor(x => x.Name)
+                .NotEmpty().WithMessage("Lab name is required.")
+                .MaximumLength(200).WithMessage("Lab name must not exceed 200 characters.");
+
+            RuleFor(x => x.Description)
+                .MaximumLength(1000).WithMessage("Description must not exceed 1000 characters.");
+
+            RuleFor(x => x.Capacity)
+                .GreaterThan(0).WithMessage("Capacity must be greater than 0.");
+
+            RuleFor(x => x.BuildingId)
+                .GreaterThan(0).WithMessage("BuildingId must be greater than 0.");
+
+            RuleFor(x => x.CategoryId)
+                .GreaterThan(0).WithMessage("CategoryId must be greater than 0.");
+
+            RuleForEach(x => x.FacilityIds)
+                .GreaterThan(0).WithMessage("Each FacilityId must be greater than 0.");
+
+            RuleForEach(x => x.ImageUrls)
+                .NotEmpty().WithMessage("Image URL cannot be empty.")
+                .Must(url => Uri.TryCreate(url, UriKind.Absolute, out _))
+                .WithMessage("Each image URL must be a valid absolute URL.");
+
+            RuleForEach(x => x.Devices)
+                .SetValidator(new LabDeviceInputDtoValidator());
+
+            RuleForEach(x => x.Facilities)
+                .SetValidator(new LabFacilityInputDtoValidator());
+        }
+    }
+
+    public class LabUpdateDtoValidator : AbstractValidator<LabUpdateDto>
+    {
+        public LabUpdateDtoValidator()
+        {
+            Include(new LabCreateDtoValidator());
+        }
+    }
+
+    public class LabDeviceInputDtoValidator : AbstractValidator<LabDeviceInputDto>
+    {
+        public LabDeviceInputDtoValidator()
+        {
+            RuleFor(x => x.Name)
+                .NotEmpty().WithMessage("Device name is required.")
+                .MaximumLength(200).WithMessage("Device name must not exceed 200 characters.");
+
+            RuleFor(x => x.Note)
+                .MaximumLength(1000).WithMessage("Device note must not exceed 1000 characters.");
+
+            RuleFor(x => x.Status)
+                .IsInEnum().WithMessage("Device status is invalid.");
+
+            RuleForEach(x => x.SoftwareIds)
+                .GreaterThan(0).WithMessage("Each SoftwareId must be greater than 0.");
+
+            RuleForEach(x => x.HardwareIds)
+                .GreaterThan(0).WithMessage("Each HardwareId must be greater than 0.");
+
+            RuleForEach(x => x.Softwares)
+                .SetValidator(new LabSoftwareInputDtoValidator());
+
+            RuleForEach(x => x.Hardwares)
+                .SetValidator(new LabHardwareInputDtoValidator());
+        }
+    }
+
+    public class LabSoftwareInputDtoValidator : AbstractValidator<LabSoftwareInputDto>
+    {
+        public LabSoftwareInputDtoValidator()
+        {
+            RuleFor(x => x.Name)
+                .NotEmpty().WithMessage("Software name is required.")
+                .MaximumLength(200).WithMessage("Software name must not exceed 200 characters.");
+        }
+    }
+
+    public class LabHardwareInputDtoValidator : AbstractValidator<LabHardwareInputDto>
+    {
+        public LabHardwareInputDtoValidator()
+        {
+            RuleFor(x => x.Name)
+                .NotEmpty().WithMessage("Hardware name is required.")
+                .MaximumLength(200).WithMessage("Hardware name must not exceed 200 characters.");
+
+            RuleFor(x => x.Count)
+                .GreaterThan(0).WithMessage("Hardware count must be greater than 0.");
+
+            RuleFor(x => x.Status)
+                .IsInEnum().WithMessage("Hardware status is invalid.");
+        }
+    }
+
+    public class LabFacilityInputDtoValidator : AbstractValidator<LabFacilityInputDto>
+    {
+        public LabFacilityInputDtoValidator()
+        {
+            RuleFor(x => x.Name)
+                .NotEmpty().WithMessage("Facility name is required.")
+                .MaximumLength(200).WithMessage("Facility name must not exceed 200 characters.");
+        }
+    }
+}

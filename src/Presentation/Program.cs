@@ -1,4 +1,7 @@
 using Application;
+using Application.Validators;
+using FluentValidation;
+using FluentValidation.AspNetCore;
 using Persistence;
 using Presentation.APi.Middlewares;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -41,6 +44,8 @@ namespace Presentation.APi
                         };
                     };
                 });
+            builder.Services.AddFluentValidationAutoValidation();
+            builder.Services.AddValidatorsFromAssemblyContaining<LabCreateDtoValidator>();
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddProblemDetails();
             builder.Services.AddCors(options =>
