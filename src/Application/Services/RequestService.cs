@@ -7,6 +7,8 @@ namespace Application.Services
 {
     public class RequestService : GenericService<Request, int, RequestDto>, IRequestService
     {
+        private readonly IUnitOfWork _unitOfWork;
+
         public RequestService(IUnitOfWork unitOfWork)
             : base(
                   unitOfWork,
@@ -34,6 +36,25 @@ namespace Application.Services
                   }
               )
         {
+            _unitOfWork = unitOfWork;
+        }
+
+        public async Task<IEnumerable<RequestDto>> GetByUserIdAsync(int userId, CancellationToken cancellationToken = default)
+        {
+            var repo = _unitOfWork.GetRepository<Request, int>();
+            var entities = await repo.FindAsync(r => r.UserId == userId);
+
+            return entities.Select(entity => new RequestDto
+            {
+                Id = entity.Id,
+                Description = entity.Description,
+                HardwareNeeded = entity.HardwareNeeded,
+                SoftwareNeeded = entity.SoftwareNeeded,
+                Status = entity.Status,
+                Date = entity.Date,
+                UserId = entity.UserId,
+                DeviceId = entity.DeviceId
+            });
         }
     }
 }

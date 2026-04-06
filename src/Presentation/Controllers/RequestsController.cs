@@ -1,6 +1,8 @@
 using Application.DTOs.Request;
 using Application.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace Presentation.APi.Controllers
 {
@@ -21,6 +23,25 @@ namespace Presentation.APi.Controllers
         public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
         {
             var requests = await requestService.GetAllAsync(cancellationToken);
+            return Ok(requests);
+        }
+
+        /// <summary>
+        /// Retrieves requests created by the current authenticated user.
+        /// </summary>
+        /// <param name="cancellationToken">Token to cancel the operation.</param>
+        /// <response code="200">Returns the list of the current user's requests</response>
+        /// <response code="401">If the user is not authenticated or token is invalid</response>
+        [Authorize]
+        [HttpGet("my")]
+        [ProducesResponseType(typeof(IEnumerable<RequestDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> GetMyRequests(CancellationToken cancellationToken)
+        {
+            if (!TryGetCurrentUserId(out var userId))
+                return Unauthorized();
+
+            var requests = await requestService.GetByUserIdAsync(userId, cancellationToken);
             return Ok(requests);
         }
 
@@ -123,6 +144,16 @@ namespace Presentation.APi.Controllers
             if (!result)
                 return NotFound();
             return NoContent();
+        }
+
+        private bool TryGetCurrentUserId(out int userId)
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier)
+                ?? User.FindFirstValue(ClaimTypes.Name)
+                ?? User.FindFirstValue(ClaimTypes.Sid)
+                ?? User.FindFirstValue("sub");
+
+            return int.TryParse(userIdClaim, out userId);
         }
     }
 }

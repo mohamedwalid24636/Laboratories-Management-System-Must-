@@ -7,6 +7,8 @@ namespace Application.Services
 {
     public class ReportService : GenericService<Report, int, ReportDto>, IReportService
     {
+        private readonly IUnitOfWork _unitOfWork;
+
         public ReportService(IUnitOfWork unitOfWork)
             : base(
                   unitOfWork,
@@ -34,6 +36,25 @@ namespace Application.Services
                   }
               )
         {
+            _unitOfWork = unitOfWork;
+        }
+
+        public async Task<IEnumerable<ReportDto>> GetByUserIdAsync(int userId, CancellationToken cancellationToken = default)
+        {
+            var repo = _unitOfWork.GetRepository<Report, int>();
+            var entities = await repo.FindAsync(r => r.UserId == userId);
+
+            return entities.Select(entity => new ReportDto
+            {
+                Id = entity.Id,
+                Description = entity.Description,
+                Status = entity.Status,
+                Type = entity.Type,
+                Date = entity.Date,
+                UserId = entity.UserId,
+                DeviceId = entity.DeviceId,
+                LabId = entity.LabId
+            });
         }
     }
 }
