@@ -4,6 +4,7 @@ using Presentation.APi.Middlewares;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Swashbuckle.AspNetCore.SwaggerUI;
 using System.Reflection;
 using System.Text;
 
@@ -118,6 +119,7 @@ namespace Presentation.APi
             app.UseSwaggerUI(c =>
             {
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "Laboratories Management API v1");
+                c.DocExpansion(DocExpansion.None);
             });
             //}
 
@@ -127,7 +129,7 @@ namespace Presentation.APi
             {
                 app.UseHttpsRedirection();
             }
-            
+
             app.UseAuthentication();
             app.UseAuthorization();
             app.MapControllers();

@@ -6,11 +6,20 @@ using Persistence.Data.DbContexts;
 
 namespace Presentation.APi.Controllers
 {
+    /// <summary>
+    /// Provides system dashboard statistics.
+    /// </summary>
     [ApiController]
     [Route("api/[controller]")]
     public class StatsController(StoreDbContext dbContext) : ControllerBase
     {
+        /// <summary>
+        /// Retrieves aggregated platform statistics.
+        /// </summary>
+        /// <param name="cancellationToken">Token to cancel the operation.</param>
+        /// <response code="200">Returns the calculated statistics</response>
         [HttpGet]
+        [ProducesResponseType(typeof(StatsDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<StatsDto>> Get(CancellationToken cancellationToken)
         {
             var totalBuildings = await dbContext.Buildings.CountAsync(cancellationToken);

@@ -4,18 +4,36 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Presentation.APi.Controllers
 {
+    /// <summary>
+    /// Manages report resources.
+    /// </summary>
     [ApiController]
     [Route("api/[controller]")]
     public class ReportsController(IReportService reportService) : ControllerBase
     {
+        /// <summary>
+        /// Retrieves all reports.
+        /// </summary>
+        /// <param name="cancellationToken">Token to cancel the operation.</param>
+        /// <response code="200">Returns the list of reports</response>
         [HttpGet]
+        [ProducesResponseType(typeof(IEnumerable<ReportDto>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
         {
             var reports = await reportService.GetAllAsync(cancellationToken);
             return Ok(reports);
         }
 
+        /// <summary>
+        /// Retrieves a report by id.
+        /// </summary>
+        /// <param name="id">Report identifier</param>
+        /// <param name="cancellationToken">Token to cancel the operation.</param>
+        /// <response code="200">Returns the requested report</response>
+        /// <response code="404">If the report is not found</response>
         [HttpGet("{id:int}")]
+        [ProducesResponseType(typeof(ReportDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetById(int id, CancellationToken cancellationToken)
         {
             var report = await reportService.GetByIdAsync(id, cancellationToken);
@@ -24,7 +42,16 @@ namespace Presentation.APi.Controllers
             return Ok(report);
         }
 
+        /// <summary>
+        /// Creates a new report.
+        /// </summary>
+        /// <param name="createDto">Report details</param>
+        /// <param name="cancellationToken">Token to cancel the operation.</param>
+        /// <response code="201">Report created successfully</response>
+        /// <response code="400">If report creation fails</response>
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> Create([FromBody] ReportCreateDto createDto, CancellationToken cancellationToken)
         {
             var dto = new ReportDto
@@ -44,7 +71,19 @@ namespace Presentation.APi.Controllers
             return StatusCode(StatusCodes.Status201Created);
         }
 
+        /// <summary>
+        /// Updates an existing report.
+        /// </summary>
+        /// <param name="id">Report identifier</param>
+        /// <param name="updateDto">Updated report details</param>
+        /// <param name="cancellationToken">Token to cancel the operation.</param>
+        /// <response code="200">Report updated successfully</response>
+        /// <response code="400">If update operation fails</response>
+        /// <response code="404">If the report is not found</response>
         [HttpPut("{id:int}")]
+        [ProducesResponseType(typeof(ReportDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Update(int id, [FromBody] ReportUpdateDto updateDto, CancellationToken cancellationToken)
         {
             var dto = new ReportDto
@@ -68,7 +107,16 @@ namespace Presentation.APi.Controllers
             return Ok(dto);
         }
 
+        /// <summary>
+        /// Deletes a report by id.
+        /// </summary>
+        /// <param name="id">Report identifier</param>
+        /// <param name="cancellationToken">Token to cancel the operation.</param>
+        /// <response code="204">Report deleted successfully</response>
+        /// <response code="404">If the report is not found</response>
         [HttpDelete("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
         {
             var result = await reportService.DeleteAsync(id, cancellationToken);
