@@ -35,7 +35,7 @@ namespace Application.Services
             if (labId <= 0)
                 throw new ArgumentException("Invalid lab ID.", nameof(labId));
 
-            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif" };
+            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".heic" };
             var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
             if (!allowedExtensions.Contains(extension))
                 throw new InvalidOperationException("Invalid file format");
