@@ -9,6 +9,9 @@
 # Local app configuration with secrets
 src/Presentation/appsettings.json
 
+# Local development configuration
+src/Presentation/appsettings.Development.json
+
 # User-specific files
 *.rsuser
 *.suo
