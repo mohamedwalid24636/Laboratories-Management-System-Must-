@@ -19,6 +19,10 @@ namespace Domain.Models
         [InverseProperty(nameof(Appointment.Lab))]
         public ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
 
+        // Lab <Has> Requests
+        [InverseProperty(nameof(Request.Lab))]
+        public ICollection<Request> Requests { get; set; } = new List<Request>();
+
 
 
 

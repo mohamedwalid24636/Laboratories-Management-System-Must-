@@ -23,5 +23,8 @@ namespace Application.DTOs.Request
 
         [Range(1, int.MaxValue)]
         public int DeviceId { get; set; }
+
+        [Range(1, int.MaxValue)]
+        public int LabId { get; set; }
     }
 }

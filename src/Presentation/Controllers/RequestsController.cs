@@ -83,7 +83,8 @@ namespace Presentation.APi.Controllers
                 Status = createDto.Status,
                 Date = createDto.Date,
                 UserId = createDto.UserId,
-                DeviceId = createDto.DeviceId
+                DeviceId = createDto.DeviceId,
+                LabId = createDto.LabId
             };
 
             var result = await requestService.AddAsync(dto, cancellationToken);
@@ -116,7 +117,8 @@ namespace Presentation.APi.Controllers
                 Status = updateDto.Status,
                 Date = updateDto.Date,
                 UserId = updateDto.UserId,
-                DeviceId = updateDto.DeviceId
+                DeviceId = updateDto.DeviceId,
+                LabId = updateDto.LabId
             };
 
             var existing = await requestService.GetByIdAsync(id, cancellationToken);

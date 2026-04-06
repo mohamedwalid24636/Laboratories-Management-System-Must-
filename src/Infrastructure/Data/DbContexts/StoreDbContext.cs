@@ -105,6 +105,12 @@ namespace Persistence.Data.DbContexts
                 .WithMany(x => x.Devices)
                 .HasForeignKey(x => x.LabId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Request>()
+                .HasOne(x => x.Lab)
+                .WithMany(x => x.Requests)
+                .HasForeignKey(x => x.LabId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

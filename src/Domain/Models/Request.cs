@@ -1,4 +1,5 @@
 ﻿using Domain.Enums;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.Models
 {
@@ -15,5 +16,9 @@ namespace Domain.Models
         // Device <Has> Requests
         public int DeviceId { get; set; }    //FK
         public Device Device { get; set; } = null!;
+
+        // Lab <Has> Requests
+        public int LabId { get; set; }    //FK
+        public Lab Lab { get; set; } = null!;
     }
 }

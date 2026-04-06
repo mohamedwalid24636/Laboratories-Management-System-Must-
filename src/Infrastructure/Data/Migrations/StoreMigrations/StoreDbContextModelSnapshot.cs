@@ -397,6 +397,9 @@ namespace Persistence.Data.Migrations.StoreMigrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("LabId")
+                        .HasColumnType("int");
+
                     b.Property<string>("SoftwareNeeded")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -410,6 +413,8 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.HasKey("Id");
 
                     b.HasIndex("DeviceId");
+
+                    b.HasIndex("LabId");
 
                     b.HasIndex("UserId");
 
@@ -675,6 +680,12 @@ namespace Persistence.Data.Migrations.StoreMigrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Domain.Models.Lab", "Lab")
+                        .WithMany("Requests")
+                        .HasForeignKey("LabId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Domain.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
@@ -682,6 +693,8 @@ namespace Persistence.Data.Migrations.StoreMigrations
                         .IsRequired();
 
                     b.Navigation("Device");
+
+                    b.Navigation("Lab");
 
                     b.Navigation("User");
                 });
@@ -727,6 +740,8 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("Images");
 
                     b.Navigation("LabFacilities");
+
+                    b.Navigation("Requests");
                 });
 
             modelBuilder.Entity("Domain.Models.Software", b =>
