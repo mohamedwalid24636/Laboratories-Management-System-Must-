@@ -15,6 +15,20 @@ namespace Presentation.APi.Controllers
             return Ok(labs);
         }
 
+        [HttpGet("by-category/{categoryId:int}")]
+        public async Task<IActionResult> GetByCategoryId(int categoryId, CancellationToken cancellationToken)
+        {
+            var labs = await labService.GetByCategoryIdAsync(categoryId, cancellationToken);
+            return Ok(labs);
+        }
+
+        [HttpGet("by-building/{buildingId:int}")]
+        public async Task<IActionResult> GetByBuildingId(int buildingId, CancellationToken cancellationToken)
+        {
+            var labs = await labService.GetByBuildingIdAsync(buildingId, cancellationToken);
+            return Ok(labs);
+        }
+
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id, CancellationToken cancellationToken)
         {

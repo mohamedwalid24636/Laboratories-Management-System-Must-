@@ -19,6 +19,20 @@ namespace Persistence.Repositories
                 .FirstOrDefaultAsync(lab => lab.Id == id, cancellationToken);
         }
 
+        public async Task<IEnumerable<Lab>> GetByCategoryIdAsync(int categoryId, CancellationToken cancellationToken = default)
+        {
+            return await CreateQuery()
+                .Where(lab => lab.CategoryId == categoryId)
+                .ToListAsync(cancellationToken);
+        }
+
+        public async Task<IEnumerable<Lab>> GetByBuildingIdAsync(int buildingId, CancellationToken cancellationToken = default)
+        {
+            return await CreateQuery()
+                .Where(lab => lab.BuildingId == buildingId)
+                .ToListAsync(cancellationToken);
+        }
+
         private IQueryable<Lab> CreateQuery()
         {
             return dbContext.Labs

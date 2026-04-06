@@ -17,6 +17,18 @@ namespace Application.Services
             return labs.Select(MapToDto);
         }
 
+        public async Task<IEnumerable<LabDto>> GetByCategoryIdAsync(int categoryId, CancellationToken cancellationToken = default)
+        {
+            var labs = await labReadRepository.GetByCategoryIdAsync(categoryId, cancellationToken);
+            return labs.Select(MapToDto);
+        }
+
+        public async Task<IEnumerable<LabDto>> GetByBuildingIdAsync(int buildingId, CancellationToken cancellationToken = default)
+        {
+            var labs = await labReadRepository.GetByBuildingIdAsync(buildingId, cancellationToken);
+            return labs.Select(MapToDto);
+        }
+
         public async Task<LabDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         {
             var lab = await labReadRepository.GetByIdAsync(id, cancellationToken);
