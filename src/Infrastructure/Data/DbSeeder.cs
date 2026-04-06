@@ -12,27 +12,49 @@ namespace Persistence.Data
 {
     public static class DbSeeder
     {
-        public static async Task SeedAdminAsync(IServiceProvider serviceProvider)
+        public static async Task SeedSuperAdminAsync(IServiceProvider serviceProvider)
         {
             var context = serviceProvider.GetRequiredService<StoreDbContext>();
             
             // This ensures the database is created and migrations are applied
             await context.Database.MigrateAsync();
 
-            // Seed Admin User
-            if (!await context.Users.AnyAsync(u => u.Role == UserRole.Admin))
+            const string superAdminEmail = "superadmin@mustlabs.com";
+
+            // Ensure one SuperAdmin account exists and is verified.
+            var superAdminUser = await context.Users.FirstOrDefaultAsync(u => u.Email == superAdminEmail);
+
+            if (superAdminUser == null)
             {
-                var adminUser = new User
+                superAdminUser = new User
                 {
-                    Name = "System Admin",
-                    Email = "admin@mustlabs.com",
-                    Role = UserRole.Admin,
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123")
+                    Name = "System SuperAdmin",
+                    Email = superAdminEmail,
+                    Role = UserRole.SuperAdmin,
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("SuperAdmin@123"),
+                    IsEmailVerified = true
                 };
 
-                await context.Users.AddAsync(adminUser);
-                await context.SaveChangesAsync();
+                await context.Users.AddAsync(superAdminUser);
             }
+            else
+            {
+                superAdminUser.Role = UserRole.SuperAdmin;
+                superAdminUser.IsEmailVerified = true;
+                if (string.IsNullOrWhiteSpace(superAdminUser.PasswordHash))
+                {
+                    superAdminUser.PasswordHash = BCrypt.Net.BCrypt.HashPassword("SuperAdmin@123");
+                }
+
+                context.Users.Update(superAdminUser);
+            }
+
+            await context.SaveChangesAsync();
+        }
+
+        public static async Task SeedAdminAsync(IServiceProvider serviceProvider)
+        {
+            await SeedSuperAdminAsync(serviceProvider);
         }
     }
 }

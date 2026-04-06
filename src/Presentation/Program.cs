@@ -102,7 +102,7 @@ namespace Presentation.APi
                 var services = scope.ServiceProvider;
                 try
                 {
-                    await Persistence.Data.DbSeeder.SeedAdminAsync(services);
+                    await Persistence.Data.DbSeeder.SeedSuperAdminAsync(services);
                 }
                 catch (Exception ex)
                 {

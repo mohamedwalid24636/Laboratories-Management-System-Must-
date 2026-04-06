@@ -82,8 +82,8 @@ namespace Presentation.APi.Controllers
         /// <response code="200">Instructor created successfully</response>
         /// <response code="400">If the instructor could not be created</response>
         /// <response code="401">Unauthorized - Missing or invalid token</response>
-        /// <response code="403">Forbidden - Not an Admin</response>
-        [Authorize(Roles = "Admin")]
+        /// <response code="403">Forbidden - Not an Admin or SuperAdmin</response>
+        [Authorize(Roles = "Admin,SuperAdmin")]
         [HttpPost("create-instructor")]
         [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(object), StatusCodes.Status400BadRequest)]
