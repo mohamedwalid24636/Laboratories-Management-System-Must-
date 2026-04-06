@@ -2,6 +2,7 @@ using Application;
 using Persistence;
 using Presentation.APi.Middlewares;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerUI;
@@ -18,7 +19,28 @@ namespace Presentation.APi
 
             #region Services Container
 
-            builder.Services.AddControllers();
+            builder.Services
+                .AddControllers()
+                .ConfigureApiBehaviorOptions(options =>
+                {
+                    options.InvalidModelStateResponseFactory = context =>
+                    {
+                        var problem = new ValidationProblemDetails(context.ModelState)
+                        {
+                            Status = StatusCodes.Status400BadRequest,
+                            Title = "Validation failed",
+                            Detail = "One or more validation errors occurred.",
+                            Instance = context.HttpContext.Request.Path
+                        };
+
+                        problem.Extensions["traceId"] = context.HttpContext.TraceIdentifier;
+
+                        return new BadRequestObjectResult(problem)
+                        {
+                            ContentTypes = { "application/problem+json" }
+                        };
+                    };
+                });
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddProblemDetails();
             builder.Services.AddCors(options =>
