@@ -33,8 +33,7 @@ namespace Application.Services
 
             if (user == null || !BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
                 return null;
-            
-            if (!user.IsEmailVerified && user.Role == UserRole.Student)
+            if (!user.IsEmailVerified)
                 return null; // Require verified email for students
 
             return await GenerateAuthTokensAsync(user);
