@@ -25,7 +25,7 @@ namespace Application.Services
         public async Task SendInstructorSetupEmailAsync(string email, string name, string resetToken)
         {
             // The URL should point to your front-end reset password page
-            var resetLink = $"{_config["AppUrl"]}/reset-password?token={resetToken}&email={email}";
+            var resetLink = $"{_config["AppUrl"]}/set-password?token={resetToken}&email={email}";
             
             var subject = "Set Up Your MUST Labs Instructor Account";
             var body = $"Hello {name},\n\nAn administrator has created an instructor account for you. Please set your password by clicking the following link:\n{resetLink}\n\nThis link will expire in 24 hours.\n\nBest Regards,\nMUST Labs Team";
