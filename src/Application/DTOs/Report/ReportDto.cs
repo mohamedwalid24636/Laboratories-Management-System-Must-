@@ -11,9 +11,8 @@ namespace Application.DTOs.Report
         [MaxLength(1000)]
         public string Description { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(500)]
-        public string ImageUrl { get; set; } = string.Empty;
+        public string? ImageUrl { get; set; }
 
         public ReportStatus Status { get; set; } = ReportStatus.Open;
         public ReportType Type { get; set; } = ReportType.Software;
@@ -23,8 +22,7 @@ namespace Application.DTOs.Report
         [Range(1, int.MaxValue)]
         public int UserId { get; set; }
 
-        [Range(1, int.MaxValue)]
-        public int DeviceId { get; set; }
+        public int? DeviceId { get; set; }
 
         [Range(1, int.MaxValue)]
         public int LabId { get; set; }

@@ -5,7 +5,7 @@ namespace Domain.Models
     public class Report : BaseEntity<int>
     {
         public string Description { get; set; } = string.Empty;
-        public string ImageUrl { get; set; } = string.Empty;
+        public string? ImageUrl { get; set; }
         public ReportStatus Status { get; set; } = ReportStatus.Open;
         public ReportType Type { get; set; } = ReportType.Software;
 
@@ -14,8 +14,8 @@ namespace Domain.Models
         public int UserId { get; set; }    //FK
         public User User { get; set; } = null!;
         // Device <Has> Reports
-        public int DeviceId { get; set; }    //FK
-        public Device Device { get; set; } = null!;
+        public int? DeviceId { get; set; }    //FK
+        public Device? Device { get; set; }
         // Lab <Has> Reports
         public int LabId { get; set; }    //FK
         public Lab Lab { get; set; } = null!;
