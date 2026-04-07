@@ -23,7 +23,8 @@ namespace Application.DTOs.Lab
         [Range(1, int.MaxValue)]
         public int CategoryId { get; set; }
 
-        public ICollection<LabDeviceInputDto> Devices { get; set; } = new List<LabDeviceInputDto>();
+        [Range(0, int.MaxValue)]
+        public int DevicesCount { get; set; } = 0;
 
         public ICollection<int> SoftwareIds { get; set; } = new List<int>();
 
@@ -38,19 +39,6 @@ namespace Application.DTOs.Lab
         public ICollection<int> FacilityIds { get; set; } = new List<int>();
 
         public ICollection<LabFacilityInputDto> Facilities { get; set; } = new List<LabFacilityInputDto>();
-    }
-
-    public class LabDeviceInputDto
-    {
-        [Required]
-        [MaxLength(200)]
-        public string Name { get; set; } = string.Empty;
-
-        [MaxLength(1000)]
-        public string Note { get; set; } = string.Empty;
-
-        [Required]
-        public DeviceStatus Status { get; set; } = DeviceStatus.Available;
     }
 
     public class LabSoftwareInputDto

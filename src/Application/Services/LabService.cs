@@ -5,6 +5,7 @@ using Application.DTOs.Lab;
 using Application.DTOs.Software;
 using Application.Interfaces.Repositories;
 using Application.Interfaces.Services;
+using Domain.Enums;
 using Domain.Models;
 
 namespace Application.Services
@@ -173,7 +174,7 @@ namespace Application.Services
                 capacity: dto.Capacity,
                 buildingId: dto.BuildingId,
                 categoryId: dto.CategoryId,
-                devices: dto.Devices,
+                devicesCount: dto.DevicesCount,
                 softwareIds: dto.SoftwareIds,
                 softwares: dto.Softwares,
                 hardwareIds: dto.HardwareIds,
@@ -193,7 +194,7 @@ namespace Application.Services
                 capacity: dto.Capacity,
                 buildingId: dto.BuildingId,
                 categoryId: dto.CategoryId,
-                devices: dto.Devices,
+                devicesCount: dto.DevicesCount,
                 softwareIds: dto.SoftwareIds,
                 softwares: dto.Softwares,
                 hardwareIds: dto.HardwareIds,
@@ -211,7 +212,7 @@ namespace Application.Services
             int capacity,
             int buildingId,
             int categoryId,
-            ICollection<LabDeviceInputDto> devices,
+            int devicesCount,
             ICollection<int> softwareIds,
             ICollection<LabSoftwareInputDto> softwares,
             ICollection<int> hardwareIds,
@@ -231,12 +232,12 @@ namespace Application.Services
                 CategoryId = categoryId
             };
 
-            lab.Devices = devices
-                .Select(device => new Device
+            lab.Devices = Enumerable.Range(1, devicesCount)
+                .Select(index => new Device
                 {
-                    Name = device.Name,
-                    Note = device.Note,
-                    Status = device.Status
+                    Name = $"PC-{index:D2}-{name}",
+                    Note = string.Empty,
+                    Status = DeviceStatus.Available
                 })
                 .ToList();
 

@@ -23,6 +23,9 @@ namespace Application.Validators
             RuleFor(x => x.CategoryId)
                 .GreaterThan(0).WithMessage("CategoryId must be greater than 0.");
 
+            RuleFor(x => x.DevicesCount)
+                .GreaterThanOrEqualTo(0).WithMessage("DevicesCount must be greater than or equal to 0.");
+
             RuleForEach(x => x.FacilityIds)
                 .GreaterThan(0).WithMessage("Each FacilityId must be greater than 0.");
 
@@ -36,9 +39,6 @@ namespace Application.Validators
                 .NotEmpty().WithMessage("Image URL cannot be empty.")
                 .Must(url => Uri.TryCreate(url, UriKind.Absolute, out _))
                 .WithMessage("Each image URL must be a valid absolute URL.");
-
-            RuleForEach(x => x.Devices)
-                .SetValidator(new LabDeviceInputDtoValidator());
 
             RuleForEach(x => x.Facilities)
                 .SetValidator(new LabFacilityInputDtoValidator());
@@ -56,22 +56,6 @@ namespace Application.Validators
         public LabUpdateDtoValidator()
         {
             Include(new LabCreateDtoValidator());
-        }
-    }
-
-    public class LabDeviceInputDtoValidator : AbstractValidator<LabDeviceInputDto>
-    {
-        public LabDeviceInputDtoValidator()
-        {
-            RuleFor(x => x.Name)
-                .NotEmpty().WithMessage("Device name is required.")
-                .MaximumLength(200).WithMessage("Device name must not exceed 200 characters.");
-
-            RuleFor(x => x.Note)
-                .MaximumLength(1000).WithMessage("Device note must not exceed 1000 characters.");
-
-            RuleFor(x => x.Status)
-                .IsInEnum().WithMessage("Device status is invalid.");
         }
     }
 
