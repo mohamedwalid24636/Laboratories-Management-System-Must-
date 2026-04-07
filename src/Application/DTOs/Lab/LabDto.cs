@@ -1,5 +1,7 @@
 using Application.DTOs.Device;
 using Application.DTOs.Facility;
+using Application.DTOs.Hardware;
+using Application.DTOs.Software;
 using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTOs.Lab
@@ -31,6 +33,10 @@ namespace Application.DTOs.Lab
         public string CategoryName { get; set; } = string.Empty;
 
         public ICollection<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
+
+        public ICollection<SoftwareDto> Softwares { get; set; } = new List<SoftwareDto>();
+
+        public ICollection<HardwareDto> Hardwares { get; set; } = new List<HardwareDto>();
 
         public ICollection<FacilityDto> Facilities { get; set; } = new List<FacilityDto>();
 

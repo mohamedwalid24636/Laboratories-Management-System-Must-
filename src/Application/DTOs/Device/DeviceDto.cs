@@ -1,7 +1,5 @@
 using System.ComponentModel.DataAnnotations;
 using Domain.Enums;
-using Application.DTOs.Software;
-using Application.DTOs.Hardware;
 
 namespace Application.DTOs.Device
 {
@@ -21,9 +19,5 @@ namespace Application.DTOs.Device
 
         [Range(1, int.MaxValue)]
         public int LabId { get; set; }
-
-        public ICollection<SoftwareDto> Softwares { get; set; } = new List<SoftwareDto>();
-
-        public ICollection<HardwareDto> Hardwares { get; set; } = new List<HardwareDto>();
     }
 }

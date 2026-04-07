@@ -26,6 +26,12 @@ namespace Application.Validators
             RuleForEach(x => x.FacilityIds)
                 .GreaterThan(0).WithMessage("Each FacilityId must be greater than 0.");
 
+            RuleForEach(x => x.SoftwareIds)
+                .GreaterThan(0).WithMessage("Each SoftwareId must be greater than 0.");
+
+            RuleForEach(x => x.HardwareIds)
+                .GreaterThan(0).WithMessage("Each HardwareId must be greater than 0.");
+
             RuleForEach(x => x.ImageUrls)
                 .NotEmpty().WithMessage("Image URL cannot be empty.")
                 .Must(url => Uri.TryCreate(url, UriKind.Absolute, out _))
@@ -36,6 +42,12 @@ namespace Application.Validators
 
             RuleForEach(x => x.Facilities)
                 .SetValidator(new LabFacilityInputDtoValidator());
+
+            RuleForEach(x => x.Softwares)
+                .SetValidator(new LabSoftwareInputDtoValidator());
+
+            RuleForEach(x => x.Hardwares)
+                .SetValidator(new LabHardwareInputDtoValidator());
         }
     }
 
@@ -60,18 +72,6 @@ namespace Application.Validators
 
             RuleFor(x => x.Status)
                 .IsInEnum().WithMessage("Device status is invalid.");
-
-            RuleForEach(x => x.SoftwareIds)
-                .GreaterThan(0).WithMessage("Each SoftwareId must be greater than 0.");
-
-            RuleForEach(x => x.HardwareIds)
-                .GreaterThan(0).WithMessage("Each HardwareId must be greater than 0.");
-
-            RuleForEach(x => x.Softwares)
-                .SetValidator(new LabSoftwareInputDtoValidator());
-
-            RuleForEach(x => x.Hardwares)
-                .SetValidator(new LabHardwareInputDtoValidator());
         }
     }
 

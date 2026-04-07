@@ -31,6 +31,12 @@ namespace Domain.Models
         [InverseProperty(nameof(LabFacility.Lab))]
         public ICollection<LabFacility> LabFacilities { get; set; } = new List<LabFacility>();
 
+        [InverseProperty(nameof(LabSoftware.Lab))]
+        public ICollection<LabSoftware> LabSoftwares { get; set; } = new List<LabSoftware>();
+
+        [InverseProperty(nameof(LabHardware.Lab))]
+        public ICollection<LabHardware> LabHardwares { get; set; } = new List<LabHardware>();
+
 
         // Building <Has>  Labs 
         public int BuildingId { get; set; }   //FK

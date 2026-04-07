@@ -54,7 +54,7 @@ namespace Application.Services
                 return 0;
 
             // Remove existing collections smartly to avoid PK conflicts
-            
+
             // Devices: Since they have independent IDs that we recreate, deleting them is safe
             foreach (var device in existing.Devices.ToList())
                 deviceRepository.Delete(device);
@@ -64,7 +64,7 @@ namespace Application.Services
             existing.Images.Clear();
 
             var entity = MapToEntity(dto, id);
-            
+
             // Map scalar properties
             existing.Name = entity.Name;
             existing.Description = entity.Description;
@@ -74,7 +74,7 @@ namespace Application.Services
             existing.CategoryId = entity.CategoryId;
 
             // Re-attach Images
-            foreach(var image in entity.Images)
+            foreach (var image in entity.Images)
             {
                 image.LabId = id;
                 existing.Images.Add(image);
@@ -83,20 +83,50 @@ namespace Application.Services
             // Sync LabFacilities to avoid Composite PK conflicts
             var newFacilityIds = entity.LabFacilities.Select(lf => lf.FacilityId).ToList();
             var facilitiesToRemove = existing.LabFacilities.Where(lf => !newFacilityIds.Contains(lf.FacilityId)).ToList();
-            
+
             foreach (var toRemove in facilitiesToRemove)
                 existing.LabFacilities.Remove(toRemove);
 
             var existingFacilityIds = existing.LabFacilities.Select(lf => lf.FacilityId).ToList();
             var facilitiesToAdd = entity.LabFacilities.Where(lf => !existingFacilityIds.Contains(lf.FacilityId)).ToList();
-            
+
             foreach (var toAdd in facilitiesToAdd)
             {
                 toAdd.LabId = id;
                 existing.LabFacilities.Add(toAdd);
             }
 
-            foreach(var device in entity.Devices)
+            var newSoftwareIds = entity.LabSoftwares.Select(ls => ls.SoftwareId).ToList();
+            var softwaresToRemove = existing.LabSoftwares.Where(ls => !newSoftwareIds.Contains(ls.SoftwareId)).ToList();
+
+            foreach (var toRemove in softwaresToRemove)
+                existing.LabSoftwares.Remove(toRemove);
+
+            var existingSoftwareIds = existing.LabSoftwares.Select(ls => ls.SoftwareId).ToList();
+            var softwaresToAdd = entity.LabSoftwares.Where(ls => !existingSoftwareIds.Contains(ls.SoftwareId)).ToList();
+
+            foreach (var toAdd in softwaresToAdd)
+            {
+                toAdd.LabId = id;
+                existing.LabSoftwares.Add(toAdd);
+            }
+
+            var newHardwareIds = entity.LabHardwares.Select(lh => lh.HardwareId).ToList();
+            var hardwaresToRemove = existing.LabHardwares.Where(lh => !newHardwareIds.Contains(lh.HardwareId)).ToList();
+
+            foreach (var toRemove in hardwaresToRemove)
+                existing.LabHardwares.Remove(toRemove);
+
+            var existingHardwareIds = existing.LabHardwares.Select(lh => lh.HardwareId).ToList();
+            var hardwaresToAdd = entity.LabHardwares.Where(lh => !existingHardwareIds.Contains(lh.HardwareId)).ToList();
+
+            foreach (var toAdd in hardwaresToAdd)
+            {
+                toAdd.LabId = id;
+                existing.LabHardwares.Add(toAdd);
+            }
+
+            foreach (var device in entity.Devices)
             {
                 device.LabId = id;
                 existing.Devices.Add(device);
@@ -144,6 +174,10 @@ namespace Application.Services
                 buildingId: dto.BuildingId,
                 categoryId: dto.CategoryId,
                 devices: dto.Devices,
+                softwareIds: dto.SoftwareIds,
+                softwares: dto.Softwares,
+                hardwareIds: dto.HardwareIds,
+                hardwares: dto.Hardwares,
                 imageUrls: dto.ImageUrls,
                 facilityIds: dto.FacilityIds,
                 facilities: dto.Facilities);
@@ -160,6 +194,10 @@ namespace Application.Services
                 buildingId: dto.BuildingId,
                 categoryId: dto.CategoryId,
                 devices: dto.Devices,
+                softwareIds: dto.SoftwareIds,
+                softwares: dto.Softwares,
+                hardwareIds: dto.HardwareIds,
+                hardwares: dto.Hardwares,
                 imageUrls: dto.ImageUrls,
                 facilityIds: dto.FacilityIds,
                 facilities: dto.Facilities);
@@ -174,6 +212,10 @@ namespace Application.Services
             int buildingId,
             int categoryId,
             ICollection<LabDeviceInputDto> devices,
+            ICollection<int> softwareIds,
+            ICollection<LabSoftwareInputDto> softwares,
+            ICollection<int> hardwareIds,
+            ICollection<LabHardwareInputDto> hardwares,
             ICollection<string> imageUrls,
             ICollection<int> facilityIds,
             ICollection<LabFacilityInputDto> facilities)
@@ -194,45 +236,47 @@ namespace Application.Services
                 {
                     Name = device.Name,
                     Note = device.Note,
-                    DeviceSoftwares = [
-                        ..device.SoftwareIds
-                            .Distinct()
-                            .Select(softwareId => new DeviceSoftware
-                            {
-                                SoftwareId = softwareId
-                            }),
-                        ..device.Softwares
-                            .Where(software => !string.IsNullOrWhiteSpace(software.Name))
-                            .Select(software => new DeviceSoftware
-                            {
-                                Software = new Software
-                                {
-                                    Name = software.Name
-                                }
-                            })
-                    ],
-                    DeviceHardwares = [
-                        ..device.HardwareIds
-                            .Distinct()
-                            .Select(hardwareId => new DeviceHardware
-                            {
-                                HardwareId = hardwareId
-                            }),
-                        ..device.Hardwares
-                            .Where(hardware => !string.IsNullOrWhiteSpace(hardware.Name))
-                            .Select(hardware => new DeviceHardware
-                            {
-                                Hardware = new Hardware
-                                {
-                                    Name = hardware.Name,
-                                    Count = hardware.Count,
-                                    Status = hardware.Status
-                                }
-                            })
-                    ],
                     Status = device.Status
                 })
                 .ToList();
+
+            lab.LabSoftwares = [
+                ..softwareIds
+                    .Distinct()
+                    .Select(softwareId => new LabSoftware
+                    {
+                        SoftwareId = softwareId
+                    }),
+                ..softwares
+                    .Where(software => !string.IsNullOrWhiteSpace(software.Name))
+                    .Select(software => new LabSoftware
+                    {
+                        Software = new Software
+                        {
+                            Name = software.Name
+                        }
+                    })
+            ];
+
+            lab.LabHardwares = [
+                ..hardwareIds
+                    .Distinct()
+                    .Select(hardwareId => new LabHardware
+                    {
+                        HardwareId = hardwareId
+                    }),
+                ..hardwares
+                    .Where(hardware => !string.IsNullOrWhiteSpace(hardware.Name))
+                    .Select(hardware => new LabHardware
+                    {
+                        Hardware = new Hardware
+                        {
+                            Name = hardware.Name,
+                            Count = hardware.Count,
+                            Status = hardware.Status
+                        }
+                    })
+            ];
 
             lab.Images = imageUrls
                 .Select(imageUrl => new Image
@@ -282,23 +326,23 @@ namespace Application.Services
                         Name = device.Name,
                         Note = device.Note,
                         Status = device.Status,
-                        LabId = device.LabId,
-                        Softwares = device.DeviceSoftwares
-                            .Select(deviceSoftware => new SoftwareDto
-                            {
-                                Id = deviceSoftware.SoftwareId,
-                                Name = deviceSoftware.Software.Name
-                            })
-                            .ToList(),
-                        Hardwares = device.DeviceHardwares
-                            .Select(deviceHardware => new HardwareDto
-                            {
-                                Id = deviceHardware.HardwareId,
-                                Name = deviceHardware.Hardware.Name,
-                                Count = deviceHardware.Hardware.Count,
-                                Status = deviceHardware.Hardware.Status
-                            })
-                            .ToList()
+                        LabId = device.LabId
+                    })
+                    .ToList(),
+                Softwares = entity.LabSoftwares
+                    .Select(labSoftware => new SoftwareDto
+                    {
+                        Id = labSoftware.SoftwareId,
+                        Name = labSoftware.Software.Name
+                    })
+                    .ToList(),
+                Hardwares = entity.LabHardwares
+                    .Select(labHardware => new HardwareDto
+                    {
+                        Id = labHardware.HardwareId,
+                        Name = labHardware.Hardware.Name,
+                        Count = labHardware.Hardware.Count,
+                        Status = labHardware.Hardware.Status
                     })
                     .ToList(),
                 Facilities = entity.LabFacilities

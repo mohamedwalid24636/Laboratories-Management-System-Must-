@@ -14,17 +14,5 @@ namespace Domain.Models
         public int LabId { get; set; }   //FK
         public Lab Lab { get; set; } = null!;
 
-
-        // Device -   Device_Hardware   -  Hardware 
-        [InverseProperty(nameof(DeviceHardware.Device))]
-        public ICollection<DeviceHardware> DeviceHardwares { get; set; } = new List<DeviceHardware>();
-
-
-
-        // Device - Device_Software 
-        [InverseProperty(nameof(DeviceSoftware.Device))]
-        public ICollection<DeviceSoftware> DeviceSoftwares { get; set; } = new List<DeviceSoftware>();
-
-
     }
 }

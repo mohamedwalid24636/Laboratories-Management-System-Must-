@@ -100,36 +100,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.ToTable("Devices");
                 });
 
-            modelBuilder.Entity("Domain.Models.DeviceHardware", b =>
-                {
-                    b.Property<int>("DeviceId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("HardwareId")
-                        .HasColumnType("int");
-
-                    b.HasKey("DeviceId", "HardwareId");
-
-                    b.HasIndex("HardwareId");
-
-                    b.ToTable("Devices_Hardware");
-                });
-
-            modelBuilder.Entity("Domain.Models.DeviceSoftware", b =>
-                {
-                    b.Property<int>("DeviceId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("SoftwareId")
-                        .HasColumnType("int");
-
-                    b.HasKey("DeviceId", "SoftwareId");
-
-                    b.HasIndex("SoftwareId");
-
-                    b.ToTable("Devices_software");
-                });
-
             modelBuilder.Entity("Domain.Models.Facility", b =>
                 {
                     b.Property<int>("Id")
@@ -242,6 +212,36 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.HasIndex("FacilityId");
 
                     b.ToTable("Labs_Facilities");
+                });
+
+            modelBuilder.Entity("Domain.Models.LabHardware", b =>
+                {
+                    b.Property<int>("LabId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HardwareId")
+                        .HasColumnType("int");
+
+                    b.HasKey("LabId", "HardwareId");
+
+                    b.HasIndex("HardwareId");
+
+                    b.ToTable("Labs_Hardware");
+                });
+
+            modelBuilder.Entity("Domain.Models.LabSoftware", b =>
+                {
+                    b.Property<int>("LabId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SoftwareId")
+                        .HasColumnType("int");
+
+                    b.HasKey("LabId", "SoftwareId");
+
+                    b.HasIndex("SoftwareId");
+
+                    b.ToTable("Labs_Software");
                 });
 
             modelBuilder.Entity("Domain.Models.RefreshToken", b =>
@@ -439,44 +439,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("Lab");
                 });
 
-            modelBuilder.Entity("Domain.Models.DeviceHardware", b =>
-                {
-                    b.HasOne("Domain.Models.Device", "Device")
-                        .WithMany("DeviceHardwares")
-                        .HasForeignKey("DeviceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Domain.Models.Hardware", "Hardware")
-                        .WithMany("DeviceHardwares")
-                        .HasForeignKey("HardwareId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Device");
-
-                    b.Navigation("Hardware");
-                });
-
-            modelBuilder.Entity("Domain.Models.DeviceSoftware", b =>
-                {
-                    b.HasOne("Domain.Models.Device", "Device")
-                        .WithMany("DeviceSoftwares")
-                        .HasForeignKey("DeviceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Domain.Models.Software", "Software")
-                        .WithMany("DeviceSoftwares")
-                        .HasForeignKey("SoftwareId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Device");
-
-                    b.Navigation("Software");
-                });
-
             modelBuilder.Entity("Domain.Models.Image", b =>
                 {
                     b.HasOne("Domain.Models.Lab", "Lab")
@@ -522,6 +484,44 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("Facility");
 
                     b.Navigation("Lab");
+                });
+
+            modelBuilder.Entity("Domain.Models.LabHardware", b =>
+                {
+                    b.HasOne("Domain.Models.Hardware", "Hardware")
+                        .WithMany("LabHardwares")
+                        .HasForeignKey("HardwareId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Models.Lab", "Lab")
+                        .WithMany("LabHardwares")
+                        .HasForeignKey("LabId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Hardware");
+
+                    b.Navigation("Lab");
+                });
+
+            modelBuilder.Entity("Domain.Models.LabSoftware", b =>
+                {
+                    b.HasOne("Domain.Models.Lab", "Lab")
+                        .WithMany("LabSoftwares")
+                        .HasForeignKey("LabId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Models.Software", "Software")
+                        .WithMany("LabSoftwares")
+                        .HasForeignKey("SoftwareId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Lab");
+
+                    b.Navigation("Software");
                 });
 
             modelBuilder.Entity("Domain.Models.RefreshToken", b =>
@@ -591,13 +591,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("Labs");
                 });
 
-            modelBuilder.Entity("Domain.Models.Device", b =>
-                {
-                    b.Navigation("DeviceHardwares");
-
-                    b.Navigation("DeviceSoftwares");
-                });
-
             modelBuilder.Entity("Domain.Models.Facility", b =>
                 {
                     b.Navigation("LabFacilities");
@@ -605,7 +598,7 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
             modelBuilder.Entity("Domain.Models.Hardware", b =>
                 {
-                    b.Navigation("DeviceHardwares");
+                    b.Navigation("LabHardwares");
                 });
 
             modelBuilder.Entity("Domain.Models.Lab", b =>
@@ -616,12 +609,16 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
                     b.Navigation("LabFacilities");
 
+                    b.Navigation("LabHardwares");
+
+                    b.Navigation("LabSoftwares");
+
                     b.Navigation("Requests");
                 });
 
             modelBuilder.Entity("Domain.Models.Software", b =>
                 {
-                    b.Navigation("DeviceSoftwares");
+                    b.Navigation("LabSoftwares");
                 });
 
             modelBuilder.Entity("Domain.Models.User", b =>

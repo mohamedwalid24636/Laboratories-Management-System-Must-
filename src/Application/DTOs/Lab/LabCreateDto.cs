@@ -25,6 +25,14 @@ namespace Application.DTOs.Lab
 
         public ICollection<LabDeviceInputDto> Devices { get; set; } = new List<LabDeviceInputDto>();
 
+        public ICollection<int> SoftwareIds { get; set; } = new List<int>();
+
+        public ICollection<LabSoftwareInputDto> Softwares { get; set; } = new List<LabSoftwareInputDto>();
+
+        public ICollection<int> HardwareIds { get; set; } = new List<int>();
+
+        public ICollection<LabHardwareInputDto> Hardwares { get; set; } = new List<LabHardwareInputDto>();
+
         public ICollection<string> ImageUrls { get; set; } = new List<string>();
 
         public ICollection<int> FacilityIds { get; set; } = new List<int>();
@@ -43,14 +51,6 @@ namespace Application.DTOs.Lab
 
         [Required]
         public DeviceStatus Status { get; set; } = DeviceStatus.Available;
-
-        public ICollection<int> SoftwareIds { get; set; } = new List<int>();
-
-        public ICollection<LabSoftwareInputDto> Softwares { get; set; } = new List<LabSoftwareInputDto>();
-
-        public ICollection<int> HardwareIds { get; set; } = new List<int>();
-
-        public ICollection<LabHardwareInputDto> Hardwares { get; set; } = new List<LabHardwareInputDto>();
     }
 
     public class LabSoftwareInputDto

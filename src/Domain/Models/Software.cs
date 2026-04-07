@@ -11,9 +11,8 @@ namespace Domain.Models
     {
         public string Name { get; set; } = string.Empty;
 
-
-        // Software - Device Software 
-        [InverseProperty(nameof(DeviceSoftware.Software))]
-        public ICollection<DeviceSoftware> DeviceSoftwares { get; set; } = new List<DeviceSoftware>();
+        // Software - Lab Software
+        [InverseProperty(nameof(LabSoftware.Software))]
+        public ICollection<LabSoftware> LabSoftwares { get; set; } = new List<LabSoftware>();
     }
 }

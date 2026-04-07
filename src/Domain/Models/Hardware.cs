@@ -9,7 +9,7 @@ namespace Domain.Models
         public int Count { get; set; }
         public HardwareStatus Status { get; set; } = HardwareStatus.Available;
 
-        [InverseProperty(nameof(DeviceHardware.Hardware))]
-        public ICollection<DeviceHardware> DeviceHardwares { get; set; } = new List<DeviceHardware>();
+        [InverseProperty(nameof(LabHardware.Hardware))]
+        public ICollection<LabHardware> LabHardwares { get; set; } = new List<LabHardware>();
     }
 }

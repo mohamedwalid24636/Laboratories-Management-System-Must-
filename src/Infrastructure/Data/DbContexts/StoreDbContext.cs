@@ -12,8 +12,8 @@ namespace Persistence.Data.DbContexts
 
         public DbSet<Building> Buildings { get; set; }
         public DbSet<Device> Devices { get; set; }
-        public DbSet<DeviceHardware> Devices_Hardware { get; set; }
-        public DbSet<DeviceSoftware> Devices_software { get; set; }
+        public DbSet<LabHardware> Labs_Hardware { get; set; }
+        public DbSet<LabSoftware> Labs_Software { get; set; }
         public DbSet<Hardware> Hardwares { get; set; }
         public DbSet<Image> Images { get; set; }
         public DbSet<Lab> Labs { get; set; }
@@ -31,33 +31,33 @@ namespace Persistence.Data.DbContexts
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<DeviceHardware>()
-                .HasKey(x => new { x.DeviceId, x.HardwareId });
+            modelBuilder.Entity<LabHardware>()
+                .HasKey(x => new { x.LabId, x.HardwareId });
 
-            modelBuilder.Entity<DeviceHardware>()
-                .HasOne(x => x.Device)
-                .WithMany(x => x.DeviceHardwares)
-                .HasForeignKey(x => x.DeviceId)
+            modelBuilder.Entity<LabHardware>()
+                .HasOne(x => x.Lab)
+                .WithMany(x => x.LabHardwares)
+                .HasForeignKey(x => x.LabId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder.Entity<DeviceHardware>()
+            modelBuilder.Entity<LabHardware>()
                 .HasOne(x => x.Hardware)
-                .WithMany(x => x.DeviceHardwares)
+                .WithMany(x => x.LabHardwares)
                 .HasForeignKey(x => x.HardwareId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<DeviceSoftware>()
-                .HasKey(x => new { x.DeviceId, x.SoftwareId });
+            modelBuilder.Entity<LabSoftware>()
+                .HasKey(x => new { x.LabId, x.SoftwareId });
 
-            modelBuilder.Entity<DeviceSoftware>()
-                .HasOne(x => x.Device)
-                .WithMany(x => x.DeviceSoftwares)
-                .HasForeignKey(x => x.DeviceId)
+            modelBuilder.Entity<LabSoftware>()
+                .HasOne(x => x.Lab)
+                .WithMany(x => x.LabSoftwares)
+                .HasForeignKey(x => x.LabId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            modelBuilder.Entity<DeviceSoftware>()
+            modelBuilder.Entity<LabSoftware>()
                 .HasOne(x => x.Software)
-                .WithMany(x => x.DeviceSoftwares)
+                .WithMany(x => x.LabSoftwares)
                 .HasForeignKey(x => x.SoftwareId)
                 .OnDelete(DeleteBehavior.Restrict);
 
