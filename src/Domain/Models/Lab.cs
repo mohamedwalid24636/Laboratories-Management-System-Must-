@@ -15,9 +15,6 @@ namespace Domain.Models
         public ICollection<Device> Devices { get; set; } = new List<Device>();
 
 
-        // Lab <Has> Appointments
-        [InverseProperty(nameof(Appointment.Lab))]
-        public ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
 
         // Lab <Has> Requests
         [InverseProperty(nameof(Request.Lab))]

@@ -29,8 +29,6 @@ namespace Persistence.Repositories
                     .ThenInclude(device => device.DeviceHardwares)
                 .Include(lab => lab.Images)
                 .Include(lab => lab.LabFacilities)
-                .Include(lab => lab.Appointments)
-                    .ThenInclude(appointment => appointment.AppointmentTimeSlots)
                 .Include(lab => lab.Requests)
                 .FirstOrDefaultAsync(lab => lab.Id == id, cancellationToken);
         }

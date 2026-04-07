@@ -19,8 +19,6 @@ namespace Application
             services.AddScoped<IReportService, ReportService>();
             services.AddScoped<IRequestService, RequestService>();
             services.AddScoped<IImageService, ImageService>();
-            services.AddScoped<ITimeSlotService, TimeSlotService>();
-            services.AddScoped<IAppointmentService, AppointmentService>();
 
             // Auth & Infrastructure Services
             services.AddScoped<ITokenProvider, TokenProvider>();

@@ -22,58 +22,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Domain.Models.Appointment", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("Date")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("LabId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Purpose")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("ReservationDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("State")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int?>("TeacherId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("LabId");
-
-                    b.HasIndex("TeacherId");
-
-                    b.ToTable("Appointments");
-                });
-
-            modelBuilder.Entity("Domain.Models.AppointmentTimeSlot", b =>
-                {
-                    b.Property<int>("AppointmentId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TimeSlotId")
-                        .HasColumnType("int");
-
-                    b.HasKey("AppointmentId", "TimeSlotId");
-
-                    b.HasIndex("TimeSlotId");
-
-                    b.ToTable("Applications");
-                });
-
             modelBuilder.Entity("Domain.Models.Building", b =>
                 {
                     b.Property<int>("Id")
@@ -437,25 +385,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.ToTable("Softwares");
                 });
 
-            modelBuilder.Entity("Domain.Models.TimeSlot", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("EndTime")
-                        .HasColumnType("int");
-
-                    b.Property<int>("StartTime")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Timeslots");
-                });
-
             modelBuilder.Entity("Domain.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -497,42 +426,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
-                });
-
-            modelBuilder.Entity("Domain.Models.Appointment", b =>
-                {
-                    b.HasOne("Domain.Models.Lab", "Lab")
-                        .WithMany("Appointments")
-                        .HasForeignKey("LabId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Domain.Models.User", "Teacher")
-                        .WithMany()
-                        .HasForeignKey("TeacherId");
-
-                    b.Navigation("Lab");
-
-                    b.Navigation("Teacher");
-                });
-
-            modelBuilder.Entity("Domain.Models.AppointmentTimeSlot", b =>
-                {
-                    b.HasOne("Domain.Models.Appointment", "Appointment")
-                        .WithMany("AppointmentTimeSlots")
-                        .HasForeignKey("AppointmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Domain.Models.TimeSlot", "TimeSlot")
-                        .WithMany("AppointmentTimeSlots")
-                        .HasForeignKey("TimeSlotId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Appointment");
-
-                    b.Navigation("TimeSlot");
                 });
 
             modelBuilder.Entity("Domain.Models.Device", b =>
@@ -688,11 +581,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Domain.Models.Appointment", b =>
-                {
-                    b.Navigation("AppointmentTimeSlots");
-                });
-
             modelBuilder.Entity("Domain.Models.Building", b =>
                 {
                     b.Navigation("labs");
@@ -722,8 +610,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
 
             modelBuilder.Entity("Domain.Models.Lab", b =>
                 {
-                    b.Navigation("Appointments");
-
                     b.Navigation("Devices");
 
                     b.Navigation("Images");
@@ -736,11 +622,6 @@ namespace Persistence.Data.Migrations.StoreMigrations
             modelBuilder.Entity("Domain.Models.Software", b =>
                 {
                     b.Navigation("DeviceSoftwares");
-                });
-
-            modelBuilder.Entity("Domain.Models.TimeSlot", b =>
-                {
-                    b.Navigation("AppointmentTimeSlots");
                 });
 
             modelBuilder.Entity("Domain.Models.User", b =>

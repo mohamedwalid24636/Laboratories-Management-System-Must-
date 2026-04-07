@@ -10,8 +10,6 @@ namespace Persistence.Data.DbContexts
         {
         }
 
-        public DbSet<Appointment> Appointments { get; set; }
-        public DbSet<AppointmentTimeSlot> Applications { get; set; }
         public DbSet<Building> Buildings { get; set; }
         public DbSet<Device> Devices { get; set; }
         public DbSet<DeviceHardware> Devices_Hardware { get; set; }
@@ -21,7 +19,6 @@ namespace Persistence.Data.DbContexts
         public DbSet<Lab> Labs { get; set; }
         public DbSet<LabFacility> Labs_Facilities { get; set; }
         public DbSet<Software> Softwares { get; set; }
-        public DbSet<TimeSlot> Timeslots { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Facility> Facilities { get; set; }
@@ -62,21 +59,6 @@ namespace Persistence.Data.DbContexts
                 .HasOne(x => x.Software)
                 .WithMany(x => x.DeviceSoftwares)
                 .HasForeignKey(x => x.SoftwareId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<AppointmentTimeSlot>()
-                .HasKey(x => new { x.AppointmentId, x.TimeSlotId });
-
-            modelBuilder.Entity<AppointmentTimeSlot>()
-                .HasOne(x => x.Appointment)
-                .WithMany(x => x.AppointmentTimeSlots)
-                .HasForeignKey(x => x.AppointmentId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            modelBuilder.Entity<AppointmentTimeSlot>()
-                .HasOne(x => x.TimeSlot)
-                .WithMany(x => x.AppointmentTimeSlots)
-                .HasForeignKey(x => x.TimeSlotId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<LabFacility>()

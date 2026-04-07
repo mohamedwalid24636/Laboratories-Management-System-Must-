@@ -110,7 +110,6 @@ namespace Application.Services
         public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
         {
             var labRepository = unitOfWork.GetRepository<Lab, int>();
-            var appointmentRepository = unitOfWork.GetRepository<Appointment, int>();
             var deviceRepository = unitOfWork.GetRepository<Device, int>();
             var requestRepository = unitOfWork.GetRepository<Request, int>();
             var reportRepository = unitOfWork.GetRepository<Report, int>();
@@ -119,8 +118,6 @@ namespace Application.Services
             if (entity is null)
                 return false;
 
-            foreach (var appointment in entity.Appointments)
-                appointmentRepository.Delete(appointment);
 
             foreach (var request in entity.Requests)
                 requestRepository.Delete(request);
