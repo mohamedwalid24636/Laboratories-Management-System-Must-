@@ -47,14 +47,63 @@ namespace Application.Services
         public async Task<int> UpdateAsync(int id, LabUpdateDto dto, CancellationToken cancellationToken = default)
         {
             var repository = unitOfWork.GetRepository<Lab, int>();
-            var existing = await repository.GetByIdAsync(id);
+            var deviceRepository = unitOfWork.GetRepository<Device, int>();
+            var existing = await labReadRepository.GetByIdForDeleteAsync(id, cancellationToken);
 
             if (existing is null)
                 return 0;
 
-            var entity = MapToEntity(dto, id);
-            repository.Update(entity);
+            // Remove existing collections smartly to avoid PK conflicts
+            
+            // Devices: Since they have independent IDs that we recreate, deleting them is safe
+            foreach (var device in existing.Devices.ToList())
+                deviceRepository.Delete(device);
+            existing.Devices.Clear();
 
+            // Images: safe to clear and recreate since they have auto-increment IDs
+            existing.Images.Clear();
+
+            var entity = MapToEntity(dto, id);
+            
+            // Map scalar properties
+            existing.Name = entity.Name;
+            existing.Description = entity.Description;
+            existing.Floor = entity.Floor;
+            existing.Capacity = entity.Capacity;
+            existing.BuildingId = entity.BuildingId;
+            existing.CategoryId = entity.CategoryId;
+
+            // Re-attach Images
+            foreach(var image in entity.Images)
+            {
+                image.LabId = id;
+                existing.Images.Add(image);
+            }
+
+            // Sync LabFacilities to avoid Composite PK conflicts
+            var newFacilityIds = entity.LabFacilities.Select(lf => lf.FacilityId).ToList();
+            var facilitiesToRemove = existing.LabFacilities.Where(lf => !newFacilityIds.Contains(lf.FacilityId)).ToList();
+            
+            foreach (var toRemove in facilitiesToRemove)
+                existing.LabFacilities.Remove(toRemove);
+
+            var existingFacilityIds = existing.LabFacilities.Select(lf => lf.FacilityId).ToList();
+            var facilitiesToAdd = entity.LabFacilities.Where(lf => !existingFacilityIds.Contains(lf.FacilityId)).ToList();
+            
+            foreach (var toAdd in facilitiesToAdd)
+            {
+                toAdd.LabId = id;
+                existing.LabFacilities.Add(toAdd);
+            }
+
+            foreach(var device in entity.Devices)
+            {
+                device.LabId = id;
+                existing.Devices.Add(device);
+            }
+
+            // DO NOT call repository.Update(existing);
+            // existing is tracked, so its changes will be saved natively with SaveChanges().
             return await unitOfWork.SaveChangesAsync();
         }
 
