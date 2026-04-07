@@ -8,7 +8,6 @@ namespace Application.DTOs.Image
         [Required]
         public IFormFile File { get; set; } = null!;
 
-        [Required]
-        public int LabId { get; set; }
+        public int? LabId { get; set; }
     }
 }

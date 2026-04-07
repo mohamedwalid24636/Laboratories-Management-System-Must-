@@ -5,6 +5,7 @@ namespace Domain.Models
     public class Report : BaseEntity<int>
     {
         public string Description { get; set; } = string.Empty;
+        public string ImageUrl { get; set; } = string.Empty;
         public ReportStatus Status { get; set; } = ReportStatus.Open;
         public ReportType Type { get; set; } = ReportType.Software;
 

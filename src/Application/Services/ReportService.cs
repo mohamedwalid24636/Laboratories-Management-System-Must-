@@ -16,6 +16,7 @@ namespace Application.Services
                   {
                       Id = dto.Id,
                       Description = dto.Description,
+                      ImageUrl = dto.ImageUrl,
                       Status = dto.Status,
                       Type = dto.Type,
                       Date = dto.Date,
@@ -27,6 +28,7 @@ namespace Application.Services
                   {
                       Id = entity.Id,
                       Description = entity.Description,
+                      ImageUrl = entity.ImageUrl,
                       Status = entity.Status,
                       Type = entity.Type,
                       Date = entity.Date,
@@ -48,6 +50,7 @@ namespace Application.Services
             {
                 Id = entity.Id,
                 Description = entity.Description,
+                ImageUrl = entity.ImageUrl,
                 Status = entity.Status,
                 Type = entity.Type,
                 Date = entity.Date,

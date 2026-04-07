@@ -27,12 +27,12 @@ namespace Application.Services
         {
         }
 
-        public async Task<ImageDto?> UploadImageAsync(IFormFile file, int labId)
+        public async Task<ImageDto?> UploadImageAsync(IFormFile file, int? labId)
         {
             if (file == null || file.Length == 0)
                 throw new ArgumentException("No file provided.", nameof(file));
 
-            if (labId <= 0)
+            if (labId.HasValue && labId <= 0)
                 throw new ArgumentException("Invalid lab ID.", nameof(labId));
 
             var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".heic" };

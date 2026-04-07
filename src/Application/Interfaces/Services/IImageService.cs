@@ -6,6 +6,6 @@ namespace Application.Interfaces.Services
 {
     public interface IImageService : IGenericService<Image, int, ImageDto>
     {
-        Task<ImageDto?> UploadImageAsync(IFormFile file, int labId);
+        Task<ImageDto?> UploadImageAsync(IFormFile file, int? labId);
     }
 }

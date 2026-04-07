@@ -11,6 +11,10 @@ namespace Application.DTOs.Report
         [MaxLength(1000)]
         public string Description { get; set; } = string.Empty;
 
+        [Required]
+        [MaxLength(500)]
+        public string ImageUrl { get; set; } = string.Empty;
+
         public ReportStatus Status { get; set; } = ReportStatus.Open;
         public ReportType Type { get; set; } = ReportType.Software;
 

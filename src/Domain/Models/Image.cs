@@ -6,7 +6,7 @@
 
 
         // Lab <Has>  Images 
-        public int LabId { get; set; }   //FK 
-        public Lab Lab { get; set; } = null!;
+        public int? LabId { get; set; }   //FK 
+        public Lab? Lab { get; set; }
     }
 }

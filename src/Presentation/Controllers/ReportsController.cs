@@ -78,6 +78,7 @@ namespace Presentation.APi.Controllers
             var dto = new ReportDto
             {
                 Description = createDto.Description,
+                ImageUrl = createDto.ImageUrl,
                 Status = createDto.Status,
                 Type = createDto.Type,
                 Date = createDto.Date,
@@ -111,6 +112,7 @@ namespace Presentation.APi.Controllers
             {
                 Id = id,
                 Description = updateDto.Description,
+                ImageUrl = updateDto.ImageUrl,
                 Status = updateDto.Status,
                 Type = updateDto.Type,
                 Date = updateDto.Date,
