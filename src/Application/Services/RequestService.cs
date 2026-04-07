@@ -21,7 +21,6 @@ namespace Application.Services
                       Status = dto.Status,
                       Date = dto.Date,
                       UserId = dto.UserId,
-                      DeviceId = dto.DeviceId,
                       LabId = dto.LabId
                   },
                   entity => new RequestDto
@@ -33,7 +32,6 @@ namespace Application.Services
                       Status = entity.Status,
                       Date = entity.Date,
                       UserId = entity.UserId,
-                      DeviceId = entity.DeviceId,
                       LabId = entity.LabId
                   }
               )
@@ -55,7 +53,6 @@ namespace Application.Services
                 Status = entity.Status,
                 Date = entity.Date,
                 UserId = entity.UserId,
-                DeviceId = entity.DeviceId,
                 LabId = entity.LabId
             });
         }

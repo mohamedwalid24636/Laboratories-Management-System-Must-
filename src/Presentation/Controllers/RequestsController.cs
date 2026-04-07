@@ -83,7 +83,6 @@ namespace Presentation.APi.Controllers
                 Status = createDto.Status,
                 Date = createDto.Date,
                 UserId = createDto.UserId,
-                DeviceId = createDto.DeviceId,
                 LabId = createDto.LabId
             };
 
@@ -117,7 +116,6 @@ namespace Presentation.APi.Controllers
                 Status = updateDto.Status,
                 Date = updateDto.Date,
                 UserId = updateDto.UserId,
-                DeviceId = updateDto.DeviceId,
                 LabId = updateDto.LabId
             };
 
