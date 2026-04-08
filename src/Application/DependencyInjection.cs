@@ -15,6 +15,7 @@ namespace Application
             services.AddScoped<IBuildingService, BuildingService>();
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<IHardwareService, HardwareService>();
+            services.AddScoped<IEquipmentService, EquipmentService>();
             services.AddScoped<ISoftwareService, SoftwareService>();
             services.AddScoped<IReportService, ReportService>();
             services.AddScoped<IRequestService, RequestService>();
