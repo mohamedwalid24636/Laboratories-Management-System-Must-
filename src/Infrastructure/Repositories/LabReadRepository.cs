@@ -23,6 +23,7 @@ namespace Persistence.Repositories
         {
             return await dbContext.Labs
                 .AsSplitQuery()
+                .Include(lab => lab.Devices)
                 .Include(lab => lab.LabSoftwares)
                 .Include(lab => lab.LabHardwares)
                 .Include(lab => lab.LabEquipments)
