@@ -5,6 +5,15 @@ namespace Application.Validators
 {
     public class LabCreateDtoValidator : AbstractValidator<LabCreateDto>
     {
+        private static bool IsValidImageUrl(string url)
+        {
+            if (Uri.TryCreate(url, UriKind.Absolute, out var absoluteUri))
+                return absoluteUri.Scheme == Uri.UriSchemeHttp || absoluteUri.Scheme == Uri.UriSchemeHttps;
+
+            return Uri.TryCreate(url, UriKind.Relative, out _) &&
+                   url.StartsWith("/images/", StringComparison.OrdinalIgnoreCase);
+        }
+
         public LabCreateDtoValidator()
         {
             RuleFor(x => x.Name)
@@ -40,8 +49,8 @@ namespace Application.Validators
 
             RuleForEach(x => x.ImageUrls)
                 .NotEmpty().WithMessage("Image URL cannot be empty.")
-                .Must(url => Uri.TryCreate(url, UriKind.Absolute, out _))
-                .WithMessage("Each image URL must be a valid absolute URL.");
+                .Must(IsValidImageUrl)
+                .WithMessage("Each image URL must be a valid absolute URL or an app image path starting with /images/.");
 
             RuleForEach(x => x.Facilities)
                 .SetValidator(new LabFacilityInputDtoValidator());
