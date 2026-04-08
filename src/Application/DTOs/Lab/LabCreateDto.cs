@@ -34,6 +34,10 @@ namespace Application.DTOs.Lab
 
         public ICollection<LabHardwareInputDto> Hardwares { get; set; } = new List<LabHardwareInputDto>();
 
+        public ICollection<int> EquipmentIds { get; set; } = new List<int>();
+
+        public ICollection<LabEquipmentInputDto> Equipments { get; set; } = new List<LabEquipmentInputDto>();
+
         public ICollection<string> ImageUrls { get; set; } = new List<string>();
 
         public ICollection<int> FacilityIds { get; set; } = new List<int>();
@@ -62,6 +66,13 @@ namespace Application.DTOs.Lab
     }
 
     public class LabFacilityInputDto
+    {
+        [Required]
+        [MaxLength(200)]
+        public string Name { get; set; } = string.Empty;
+    }
+
+    public class LabEquipmentInputDto
     {
         [Required]
         [MaxLength(200)]

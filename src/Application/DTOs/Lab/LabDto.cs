@@ -1,4 +1,5 @@
 using Application.DTOs.Device;
+using Application.DTOs.Equipment;
 using Application.DTOs.Facility;
 using Application.DTOs.Hardware;
 using Application.DTOs.Software;
@@ -37,6 +38,8 @@ namespace Application.DTOs.Lab
         public ICollection<SoftwareDto> Softwares { get; set; } = new List<SoftwareDto>();
 
         public ICollection<HardwareDto> Hardwares { get; set; } = new List<HardwareDto>();
+
+        public ICollection<EquipmentDto> Equipments { get; set; } = new List<EquipmentDto>();
 
         public ICollection<FacilityDto> Facilities { get; set; } = new List<FacilityDto>();
 

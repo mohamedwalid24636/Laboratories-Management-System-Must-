@@ -13,7 +13,9 @@ namespace Persistence.Data.DbContexts
         public DbSet<Building> Buildings { get; set; }
         public DbSet<Device> Devices { get; set; }
         public DbSet<LabHardware> Labs_Hardware { get; set; }
+        public DbSet<LabEquipment> Labs_Equipment { get; set; }
         public DbSet<LabSoftware> Labs_Software { get; set; }
+        public DbSet<Equipment> Equipments { get; set; }
         public DbSet<Hardware> Hardwares { get; set; }
         public DbSet<Image> Images { get; set; }
         public DbSet<Lab> Labs { get; set; }
@@ -59,6 +61,21 @@ namespace Persistence.Data.DbContexts
                 .HasOne(x => x.Software)
                 .WithMany(x => x.LabSoftwares)
                 .HasForeignKey(x => x.SoftwareId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<LabEquipment>()
+                .HasKey(x => new { x.LabId, x.EquipmentId });
+
+            modelBuilder.Entity<LabEquipment>()
+                .HasOne(x => x.Lab)
+                .WithMany(x => x.LabEquipments)
+                .HasForeignKey(x => x.LabId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<LabEquipment>()
+                .HasOne(x => x.Equipment)
+                .WithMany(x => x.LabEquipments)
+                .HasForeignKey(x => x.EquipmentId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<LabFacility>()

@@ -1,4 +1,5 @@
 using Application.DTOs.Device;
+using Application.DTOs.Equipment;
 using Application.DTOs.Facility;
 using Application.DTOs.Hardware;
 using Application.DTOs.Lab;
@@ -127,6 +128,21 @@ namespace Application.Services
                 existing.LabHardwares.Add(toAdd);
             }
 
+            var newEquipmentIds = entity.LabEquipments.Select(le => le.EquipmentId).ToList();
+            var equipmentsToRemove = existing.LabEquipments.Where(le => !newEquipmentIds.Contains(le.EquipmentId)).ToList();
+
+            foreach (var toRemove in equipmentsToRemove)
+                existing.LabEquipments.Remove(toRemove);
+
+            var existingEquipmentIds = existing.LabEquipments.Select(le => le.EquipmentId).ToList();
+            var equipmentsToAdd = entity.LabEquipments.Where(le => !existingEquipmentIds.Contains(le.EquipmentId)).ToList();
+
+            foreach (var toAdd in equipmentsToAdd)
+            {
+                toAdd.LabId = id;
+                existing.LabEquipments.Add(toAdd);
+            }
+
             foreach (var device in entity.Devices)
             {
                 device.LabId = id;
@@ -179,6 +195,8 @@ namespace Application.Services
                 softwares: dto.Softwares,
                 hardwareIds: dto.HardwareIds,
                 hardwares: dto.Hardwares,
+                equipmentIds: dto.EquipmentIds,
+                equipments: dto.Equipments,
                 imageUrls: dto.ImageUrls,
                 facilityIds: dto.FacilityIds,
                 facilities: dto.Facilities);
@@ -199,6 +217,8 @@ namespace Application.Services
                 softwares: dto.Softwares,
                 hardwareIds: dto.HardwareIds,
                 hardwares: dto.Hardwares,
+                equipmentIds: dto.EquipmentIds,
+                equipments: dto.Equipments,
                 imageUrls: dto.ImageUrls,
                 facilityIds: dto.FacilityIds,
                 facilities: dto.Facilities);
@@ -217,6 +237,8 @@ namespace Application.Services
             ICollection<LabSoftwareInputDto> softwares,
             ICollection<int> hardwareIds,
             ICollection<LabHardwareInputDto> hardwares,
+            ICollection<int> equipmentIds,
+            ICollection<LabEquipmentInputDto> equipments,
             ICollection<string> imageUrls,
             ICollection<int> facilityIds,
             ICollection<LabFacilityInputDto> facilities)
@@ -275,6 +297,24 @@ namespace Application.Services
                             Name = hardware.Name,
                             Count = hardware.Count,
                             Status = hardware.Status
+                        }
+                    })
+            ];
+
+            lab.LabEquipments = [
+                ..equipmentIds
+                    .Distinct()
+                    .Select(equipmentId => new LabEquipment
+                    {
+                        EquipmentId = equipmentId
+                    }),
+                ..equipments
+                    .Where(equipment => !string.IsNullOrWhiteSpace(equipment.Name))
+                    .Select(equipment => new LabEquipment
+                    {
+                        Equipment = new Equipment
+                        {
+                            Name = equipment.Name
                         }
                     })
             ];
@@ -344,6 +384,13 @@ namespace Application.Services
                         Name = labHardware.Hardware.Name,
                         Count = labHardware.Hardware.Count,
                         Status = labHardware.Hardware.Status
+                    })
+                    .ToList(),
+                Equipments = entity.LabEquipments
+                    .Select(labEquipment => new EquipmentDto
+                    {
+                        Id = labEquipment.EquipmentId,
+                        Name = labEquipment.Equipment.Name
                     })
                     .ToList(),
                 Facilities = entity.LabFacilities

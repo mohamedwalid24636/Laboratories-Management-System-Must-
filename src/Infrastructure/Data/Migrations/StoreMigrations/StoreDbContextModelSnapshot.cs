@@ -100,6 +100,23 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.ToTable("Devices");
                 });
 
+            modelBuilder.Entity("Domain.Models.Equipment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Equipments");
+                });
+
             modelBuilder.Entity("Domain.Models.Facility", b =>
                 {
                     b.Property<int>("Id")
@@ -197,6 +214,21 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Labs");
+                });
+
+            modelBuilder.Entity("Domain.Models.LabEquipment", b =>
+                {
+                    b.Property<int>("LabId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EquipmentId")
+                        .HasColumnType("int");
+
+                    b.HasKey("LabId", "EquipmentId");
+
+                    b.HasIndex("EquipmentId");
+
+                    b.ToTable("Labs_Equipment");
                 });
 
             modelBuilder.Entity("Domain.Models.LabFacility", b =>
@@ -466,6 +498,25 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("Domain.Models.LabEquipment", b =>
+                {
+                    b.HasOne("Domain.Models.Equipment", "Equipment")
+                        .WithMany("LabEquipments")
+                        .HasForeignKey("EquipmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Models.Lab", "Lab")
+                        .WithMany("LabEquipments")
+                        .HasForeignKey("LabId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Equipment");
+
+                    b.Navigation("Lab");
+                });
+
             modelBuilder.Entity("Domain.Models.LabFacility", b =>
                 {
                     b.HasOne("Domain.Models.Facility", "Facility")
@@ -588,6 +639,11 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("Labs");
                 });
 
+            modelBuilder.Entity("Domain.Models.Equipment", b =>
+                {
+                    b.Navigation("LabEquipments");
+                });
+
             modelBuilder.Entity("Domain.Models.Facility", b =>
                 {
                     b.Navigation("LabFacilities");
@@ -603,6 +659,8 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Navigation("Devices");
 
                     b.Navigation("Images");
+
+                    b.Navigation("LabEquipments");
 
                     b.Navigation("LabFacilities");
 

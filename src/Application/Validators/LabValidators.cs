@@ -35,6 +35,9 @@ namespace Application.Validators
             RuleForEach(x => x.HardwareIds)
                 .GreaterThan(0).WithMessage("Each HardwareId must be greater than 0.");
 
+            RuleForEach(x => x.EquipmentIds)
+                .GreaterThan(0).WithMessage("Each EquipmentId must be greater than 0.");
+
             RuleForEach(x => x.ImageUrls)
                 .NotEmpty().WithMessage("Image URL cannot be empty.")
                 .Must(url => Uri.TryCreate(url, UriKind.Absolute, out _))
@@ -48,6 +51,9 @@ namespace Application.Validators
 
             RuleForEach(x => x.Hardwares)
                 .SetValidator(new LabHardwareInputDtoValidator());
+
+            RuleForEach(x => x.Equipments)
+                .SetValidator(new LabEquipmentInputDtoValidator());
         }
     }
 
@@ -92,6 +98,16 @@ namespace Application.Validators
             RuleFor(x => x.Name)
                 .NotEmpty().WithMessage("Facility name is required.")
                 .MaximumLength(200).WithMessage("Facility name must not exceed 200 characters.");
+        }
+    }
+
+    public class LabEquipmentInputDtoValidator : AbstractValidator<LabEquipmentInputDto>
+    {
+        public LabEquipmentInputDtoValidator()
+        {
+            RuleFor(x => x.Name)
+                .NotEmpty().WithMessage("Equipment name is required.")
+                .MaximumLength(200).WithMessage("Equipment name must not exceed 200 characters.");
         }
     }
 }
