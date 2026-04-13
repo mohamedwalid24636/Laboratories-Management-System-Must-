@@ -40,19 +40,20 @@ namespace Presentation.APi.Controllers
         }
 
         /// <summary>
-        /// Registers a new student and sends a verification OTP to their email.
+        /// Registers a new user and sends a verification OTP to their email.
+        /// The role is assigned automatically: if the first email character is a number, role is Student; otherwise Instructor.
         /// </summary>
-        /// <param name="dto">Student registration details</param>
+        /// <param name="dto">Registration details</param>
         /// <response code="200">OTP sent to email</response>
-        /// <response code="400">If the email is already in use and verified</response>
-        [HttpPost("register/student")]
+        /// <response code="400">If registration fails or the email is already in use and verified</response>
+        [HttpPost("register")]
         [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(object), StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> RegisterStudent([FromBody] RegisterStudentDto dto)
+        public async Task<IActionResult> Register([FromBody] RegisterDto dto)
         {
-            var success = await _authService.RegisterStudentAsync(dto);
+            var success = await _authService.RegisterAsync(dto);
             if (!success)
-                return BadRequest(new { message = "Student could not be registered. Email might be in use and already verified." });
+                return BadRequest(new { message = "User could not be registered. Email might be invalid or already in use and verified." });
 
             return Ok(new { message = "Registration initiated. Verification OTP sent to email." });
         }

@@ -39,9 +39,13 @@ namespace Application.Services
             return await GenerateAuthTokensAsync(user);
         }
 
-        public async Task<bool> RegisterStudentAsync(RegisterStudentDto dto)
+        public async Task<bool> RegisterAsync(RegisterDto dto)
         {
+            if (string.IsNullOrWhiteSpace(dto.Email))
+                return false;
+
             var existingUser = await _userRepository.GetByEmailAsync(dto.Email);
+            var role = ResolveRoleFromEmail(dto.Email);
 
             // If user already exists and is verified, abort
             if (existingUser != null && existingUser.IsEmailVerified)
@@ -56,6 +60,7 @@ namespace Application.Services
                 existingUser.VerificationOtp = otp;
                 existingUser.OtpExpiryTime = DateTime.UtcNow.AddMinutes(10);
                 existingUser.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password);
+                existingUser.Role = role;
 
                 _userRepository.Update(existingUser);
                 await _userRepository.SaveChangesAsync();
@@ -69,7 +74,7 @@ namespace Application.Services
                 Name = dto.Name,
                 Email = dto.Email,
                 UserName = BuildUserName(dto.Email),
-                Role = UserRole.Student,
+                Role = role,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
                 IsEmailVerified = false,
                 VerificationOtp = otp,
@@ -222,6 +227,15 @@ namespace Application.Services
         {
             var atIndex = email.IndexOf('@');
             return atIndex > 0 ? email[..atIndex] : email;
+        }
+
+        private static UserRole ResolveRoleFromEmail(string email)
+        {
+            var trimmedEmail = email.Trim();
+            if (trimmedEmail.Length == 0)
+                return UserRole.Instructor;
+
+            return char.IsDigit(trimmedEmail[0]) ? UserRole.Student : UserRole.Instructor;
         }
     }
 }

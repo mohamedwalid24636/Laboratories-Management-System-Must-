@@ -5,7 +5,7 @@ namespace Application.Interfaces.Services
     public interface IAuthService
     {
         Task<TokenResponseDto?> LoginAsync(LoginDto dto);
-        Task<bool> RegisterStudentAsync(RegisterStudentDto dto);
+        Task<bool> RegisterAsync(RegisterDto dto);
         Task<bool> VerifyStudentOtpAsync(VerifyOtpDto dto);
         Task<bool> CreateInstructorAsync(CreateInstructorDto dto);
         Task<bool> SetInstructorPasswordAsync(SetPasswordDto dto);

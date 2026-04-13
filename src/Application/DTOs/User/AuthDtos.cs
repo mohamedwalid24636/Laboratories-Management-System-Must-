@@ -1,6 +1,6 @@
 namespace Application.DTOs.User
 {
-    public class RegisterStudentDto
+    public class RegisterDto
     {
         public string Name { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
@@ -37,7 +37,7 @@ namespace Application.DTOs.User
         public string AccessToken { get; set; } = string.Empty;
         public string RefreshToken { get; set; } = string.Empty;
     }
-    
+
     public class TokenResponseDto
     {
         public string AccessToken { get; set; } = string.Empty;
