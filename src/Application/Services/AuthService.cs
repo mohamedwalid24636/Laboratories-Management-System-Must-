@@ -109,7 +109,7 @@ namespace Application.Services
             return true;
         }
 
-        public async Task<bool> CreateInstructorAsync(CreateInstructorDto dto)
+        public async Task<bool> CreateAdminAsync(CreateAdminDto dto)
         {
             var existingUser = await _userRepository.GetByEmailAsync(dto.Email);
             if (existingUser != null)
@@ -122,7 +122,7 @@ namespace Application.Services
                 Name = dto.Name,
                 Email = dto.Email,
                 UserName = BuildUserName(dto.Email),
-                Role = UserRole.Instructor,
+                Role = UserRole.Admin,
                 PasswordHash = "", // Not set yet
                 PasswordResetToken = resetToken,
                 PasswordResetTokenExpires = DateTime.UtcNow.AddHours(24)
@@ -135,7 +135,7 @@ namespace Application.Services
             return true;
         }
 
-        public async Task<bool> SetInstructorPasswordAsync(SetPasswordDto dto)
+        public async Task<bool> SetAdminPasswordAsync(SetPasswordDto dto)
         {
             var user = await _userRepository.GetByEmailAsync(dto.Email);
 
@@ -145,7 +145,7 @@ namespace Application.Services
             user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
             user.PasswordResetToken = null;
             user.PasswordResetTokenExpires = null;
-            // Instructors are verified automatically once they set the password via Admin invite link
+            // Admins are verified automatically once they set the password via invite link.
             user.IsEmailVerified = true;
 
             _userRepository.Update(user);

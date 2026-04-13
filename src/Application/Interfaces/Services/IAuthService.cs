@@ -7,8 +7,8 @@ namespace Application.Interfaces.Services
         Task<TokenResponseDto?> LoginAsync(LoginDto dto);
         Task<bool> RegisterAsync(RegisterDto dto);
         Task<bool> VerifyStudentOtpAsync(VerifyOtpDto dto);
-        Task<bool> CreateInstructorAsync(CreateInstructorDto dto);
-        Task<bool> SetInstructorPasswordAsync(SetPasswordDto dto);
+        Task<bool> CreateAdminAsync(CreateAdminDto dto);
+        Task<bool> SetAdminPasswordAsync(SetPasswordDto dto);
         Task<TokenResponseDto?> RefreshTokenAsync(RefreshTokenDto dto);
         Task<bool> RevokeRefreshTokenAsync(string token);
     }

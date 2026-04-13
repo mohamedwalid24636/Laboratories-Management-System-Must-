@@ -77,40 +77,40 @@ namespace Presentation.APi.Controllers
         }
 
         /// <summary>
-        /// Administrator endpoint to create a new Instructor and send them a setup link.
+        /// Administrator endpoint to create a new Admin and send a setup link.
         /// </summary>
-        /// <param name="dto">Instructor details</param>
-        /// <response code="200">Instructor created successfully</response>
-        /// <response code="400">If the instructor could not be created</response>
+        /// <param name="dto">Admin details</param>
+        /// <response code="200">Admin created successfully</response>
+        /// <response code="400">If the admin could not be created</response>
         /// <response code="401">Unauthorized - Missing or invalid token</response>
         /// <response code="403">Forbidden - Not an Admin or SuperAdmin</response>
         [Authorize(Roles = "Admin,SuperAdmin")]
-        [HttpPost("create-instructor")]
+        [HttpPost("create-admin")]
         [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(object), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        public async Task<IActionResult> CreateInstructor([FromBody] CreateInstructorDto dto)
+        public async Task<IActionResult> CreateAdmin([FromBody] CreateAdminDto dto)
         {
-            var success = await _authService.CreateInstructorAsync(dto);
+            var success = await _authService.CreateAdminAsync(dto);
             if (!success)
-                return BadRequest(new { message = "Instructor could not be created. Email might be in use." });
+                return BadRequest(new { message = "Admin could not be created. Email might be in use." });
 
-            return Ok(new { message = "Instructor created. Setup email sent." });
+            return Ok(new { message = "Admin created. Setup email sent." });
         }
 
         /// <summary>
-        /// Sets a password for a new Instructor using the token sent to their email.
+        /// Sets a password for a new Admin using the token sent to their email.
         /// </summary>
         /// <param name="dto">Token, Email, and new Password</param>
         /// <response code="200">Password configured successfully</response>
         /// <response code="400">If the token is invalid or expired</response>
-        [HttpPost("set-password")]
+        [HttpPost("set-admin-password")]
         [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(object), StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> SetInstructorPassword([FromBody] SetPasswordDto dto)
+        public async Task<IActionResult> SetAdminPassword([FromBody] SetPasswordDto dto)
         {
-            var success = await _authService.SetInstructorPasswordAsync(dto);
+            var success = await _authService.SetAdminPasswordAsync(dto);
             if (!success)
                 return BadRequest(new { message = "Invalid or expired token." });
 

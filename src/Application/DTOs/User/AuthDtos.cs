@@ -13,7 +13,7 @@ namespace Application.DTOs.User
         public string Otp { get; set; } = string.Empty;
     }
 
-    public class CreateInstructorDto
+    public class CreateAdminDto
     {
         public string Name { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
