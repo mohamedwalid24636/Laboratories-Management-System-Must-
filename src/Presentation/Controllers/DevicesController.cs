@@ -26,6 +26,13 @@ namespace Presentation.APi.Controllers
             return Ok(device);
         }
 
+        [HttpGet("by-lab/{labId:int}")]
+        public async Task<IActionResult> GetByLabId(int labId, CancellationToken cancellationToken)
+        {
+            var devices = await deviceService.GetByLabIdAsync(labId, cancellationToken);
+            return Ok(devices);
+        }
+
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] DeviceCreateDto createDto, CancellationToken cancellationToken)
         {
