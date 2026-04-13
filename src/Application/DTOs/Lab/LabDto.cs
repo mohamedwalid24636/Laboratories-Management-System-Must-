@@ -33,6 +33,8 @@ namespace Application.DTOs.Lab
 
         public string CategoryName { get; set; } = string.Empty;
 
+        public int DevicesCount { get; set; }
+
         public ICollection<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
 
         public ICollection<SoftwareDto> Softwares { get; set; } = new List<SoftwareDto>();

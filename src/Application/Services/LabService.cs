@@ -48,7 +48,6 @@ namespace Application.Services
 
         public async Task<int> UpdateAsync(int id, LabUpdateDto dto, CancellationToken cancellationToken = default)
         {
-            var repository = unitOfWork.GetRepository<Lab, int>();
             var deviceRepository = unitOfWork.GetRepository<Device, int>();
             var existing = await labReadRepository.GetByIdForDeleteAsync(id, cancellationToken);
 
@@ -56,11 +55,6 @@ namespace Application.Services
                 return 0;
 
             // Remove existing collections smartly to avoid PK conflicts
-
-            // Devices: Since they have independent IDs that we recreate, deleting them is safe
-            foreach (var device in existing.Devices.ToList())
-                deviceRepository.Delete(device);
-            existing.Devices.Clear();
 
             // Images: safe to clear and recreate since they have auto-increment IDs
             existing.Images.Clear();
@@ -74,6 +68,48 @@ namespace Application.Services
             existing.Capacity = entity.Capacity;
             existing.BuildingId = entity.BuildingId;
             existing.CategoryId = entity.CategoryId;
+
+            var targetDevicesCount = Math.Max(dto.DevicesCount, 0);
+            var currentDevicesCount = existing.Devices.Count;
+
+            if (targetDevicesCount > currentDevicesCount)
+            {
+                var maxDeviceOrder = existing.Devices
+                    .Select(GetDeviceOrder)
+                    .Where(order => order > 0)
+                    .DefaultIfEmpty(0)
+                    .Max();
+
+                var nextDeviceOrder = Math.Max(currentDevicesCount, maxDeviceOrder) + 1;
+                var devicesToCreateCount = targetDevicesCount - currentDevicesCount;
+
+                for (var index = 0; index < devicesToCreateCount; index++)
+                {
+                    existing.Devices.Add(new Device
+                    {
+                        Name = $"PC-{(nextDeviceOrder + index):D2}-{existing.Name}",
+                        Note = string.Empty,
+                        Status = DeviceStatus.Available,
+                        LabId = id
+                    });
+                }
+            }
+            else if (targetDevicesCount < currentDevicesCount)
+            {
+                var devicesToDeleteCount = currentDevicesCount - targetDevicesCount;
+                var devicesToDelete = existing.Devices
+                    .OrderBy(GetDeviceOrder)
+                    .ThenBy(device => device.Id)
+                    .Reverse()
+                    .Take(devicesToDeleteCount)
+                    .ToList();
+
+                foreach (var device in devicesToDelete)
+                {
+                    deviceRepository.Delete(device);
+                    existing.Devices.Remove(device);
+                }
+            }
 
             // Re-attach Images
             foreach (var image in entity.Images)
@@ -143,15 +179,20 @@ namespace Application.Services
                 existing.LabEquipments.Add(toAdd);
             }
 
-            foreach (var device in entity.Devices)
-            {
-                device.LabId = id;
-                existing.Devices.Add(device);
-            }
-
             // DO NOT call repository.Update(existing);
             // existing is tracked, so its changes will be saved natively with SaveChanges().
             return await unitOfWork.SaveChangesAsync();
+        }
+
+        private static int GetDeviceOrder(Device device)
+        {
+            if (string.IsNullOrWhiteSpace(device.Name))
+                return int.MaxValue;
+
+            var nameParts = device.Name.Split('-', 3, StringSplitOptions.TrimEntries);
+            return nameParts.Length >= 2 && int.TryParse(nameParts[1], out var order)
+                ? order
+                : int.MaxValue;
         }
 
         public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
@@ -360,6 +401,7 @@ namespace Application.Services
                 BuildingName = entity.Building.Name,
                 CategoryId = entity.CategoryId,
                 CategoryName = entity.Category.Name,
+                DevicesCount = entity.Devices.Count,
                 Devices = entity.Devices
                     .Select(device => new DeviceDto
                     {
