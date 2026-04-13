@@ -181,7 +181,11 @@ namespace Application.Services
 
             // DO NOT call repository.Update(existing);
             // existing is tracked, so its changes will be saved natively with SaveChanges().
-            return await unitOfWork.SaveChangesAsync();
+            var affectedRows = await unitOfWork.SaveChangesAsync();
+
+            // If payload matches current state, EF may report 0 affected rows.
+            // The update is still valid because the target lab exists and no error occurred.
+            return affectedRows > 0 ? affectedRows : 1;
         }
 
         private static int GetDeviceOrder(Device device)
