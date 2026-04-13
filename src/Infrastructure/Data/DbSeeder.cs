@@ -15,7 +15,7 @@ namespace Persistence.Data
         public static async Task SeedSuperAdminAsync(IServiceProvider serviceProvider)
         {
             var context = serviceProvider.GetRequiredService<StoreDbContext>();
-            
+
             // This ensures the database is created and migrations are applied
             await context.Database.MigrateAsync();
 
@@ -30,6 +30,7 @@ namespace Persistence.Data
                 {
                     Name = "System SuperAdmin",
                     Email = superAdminEmail,
+                    UserName = BuildUserName(superAdminEmail),
                     Role = UserRole.SuperAdmin,
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword("SuperAdmin@123"),
                     IsEmailVerified = true
@@ -50,6 +51,12 @@ namespace Persistence.Data
             }
 
             await context.SaveChangesAsync();
+        }
+
+        private static string BuildUserName(string email)
+        {
+            var atIndex = email.IndexOf('@');
+            return atIndex > 0 ? email[..atIndex] : email;
         }
 
         public static async Task SeedAdminAsync(IServiceProvider serviceProvider)

@@ -65,6 +65,7 @@ namespace Presentation.APi.Controllers
                 Id = user.Id,
                 Name = user.Name,
                 Email = user.Email,
+                UserName = user.UserName,
                 Role = user.Role.ToString()
             };
         }

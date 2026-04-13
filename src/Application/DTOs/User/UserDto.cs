@@ -20,6 +20,10 @@ namespace Application.DTOs.User
 
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MaxLength(100)]
+        public string UserName { get; set; } = string.Empty;
+
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.MaxLength(100)]
         public string Role { get; set; } = string.Empty; // Enum
     }
 }

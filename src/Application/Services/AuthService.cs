@@ -16,9 +16,9 @@ namespace Application.Services
         private readonly IEmailService _emailService;
 
         public AuthService(
-            IUserRepository userRepository, 
-            IRefreshTokenRepository refreshTokenRepository, 
-            ITokenProvider tokenProvider, 
+            IUserRepository userRepository,
+            IRefreshTokenRepository refreshTokenRepository,
+            ITokenProvider tokenProvider,
             IEmailService emailService)
         {
             _userRepository = userRepository;
@@ -29,7 +29,7 @@ namespace Application.Services
 
         public async Task<TokenResponseDto?> LoginAsync(LoginDto dto)
         {
-            var user = await _userRepository.GetByEmailAsync(dto.Email);
+            var user = await _userRepository.GetByEmailOrUserNameAsync(dto.Email);
 
             if (user == null || !BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
                 return null;
@@ -42,7 +42,7 @@ namespace Application.Services
         public async Task<bool> RegisterStudentAsync(RegisterStudentDto dto)
         {
             var existingUser = await _userRepository.GetByEmailAsync(dto.Email);
-            
+
             // If user already exists and is verified, abort
             if (existingUser != null && existingUser.IsEmailVerified)
                 return false;
@@ -56,10 +56,10 @@ namespace Application.Services
                 existingUser.VerificationOtp = otp;
                 existingUser.OtpExpiryTime = DateTime.UtcNow.AddMinutes(10);
                 existingUser.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password);
-                
+
                 _userRepository.Update(existingUser);
                 await _userRepository.SaveChangesAsync();
-                
+
                 await _emailService.SendOtpEmailAsync(existingUser.Email, existingUser.Name, otp);
                 return true;
             }
@@ -68,6 +68,7 @@ namespace Application.Services
             {
                 Name = dto.Name,
                 Email = dto.Email,
+                UserName = BuildUserName(dto.Email),
                 Role = UserRole.Student,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
                 IsEmailVerified = false,
@@ -115,6 +116,7 @@ namespace Application.Services
             {
                 Name = dto.Name,
                 Email = dto.Email,
+                UserName = BuildUserName(dto.Email),
                 Role = UserRole.Instructor,
                 PasswordHash = "", // Not set yet
                 PasswordResetToken = resetToken,
@@ -139,7 +141,7 @@ namespace Application.Services
             user.PasswordResetToken = null;
             user.PasswordResetTokenExpires = null;
             // Instructors are verified automatically once they set the password via Admin invite link
-            user.IsEmailVerified = true; 
+            user.IsEmailVerified = true;
 
             _userRepository.Update(user);
             await _userRepository.SaveChangesAsync();
@@ -169,7 +171,7 @@ namespace Application.Services
             // Mark old token as used
             refreshToken.IsUsed = true;
             _refreshTokenRepository.Update(refreshToken);
-            
+
             // Note: Since DB tracks entities, changes are pending
 
             return await GenerateAuthTokensAsync(user);
@@ -178,7 +180,7 @@ namespace Application.Services
         public async Task<bool> RevokeRefreshTokenAsync(string token)
         {
             var refreshToken = await _refreshTokenRepository.GetByTokenAsync(token);
-            
+
             if (refreshToken == null) return false;
 
             refreshToken.IsRevoked = true;
@@ -214,6 +216,12 @@ namespace Application.Services
                 RefreshToken = refreshTokenStr,
                 UserRole = user.Role.ToString()
             };
+        }
+
+        private static string BuildUserName(string email)
+        {
+            var atIndex = email.IndexOf('@');
+            return atIndex > 0 ? email[..atIndex] : email;
         }
     }
 }

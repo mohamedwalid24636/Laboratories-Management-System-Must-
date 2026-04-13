@@ -24,6 +24,11 @@ namespace Persistence.Repositories
             return await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
         }
 
+        public async Task<User?> GetByEmailOrUserNameAsync(string identifier)
+        {
+            return await _context.Users.FirstOrDefaultAsync(u => u.Email == identifier || u.UserName == identifier);
+        }
+
         public async Task<IEnumerable<User>> GetUsersByRoleAsync(Domain.Enums.UserRole role)
         {
             return await _context.Users.Where(u => u.Role == role).ToListAsync();

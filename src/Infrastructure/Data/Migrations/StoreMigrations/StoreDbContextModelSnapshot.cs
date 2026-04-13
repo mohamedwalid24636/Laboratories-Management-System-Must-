@@ -451,6 +451,10 @@ namespace Persistence.Data.Migrations.StoreMigrations
                     b.Property<int>("Role")
                         .HasColumnType("int");
 
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("VerificationOtp")
                         .HasColumnType("nvarchar(max)");
 
